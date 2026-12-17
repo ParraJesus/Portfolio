@@ -3,9 +3,7 @@
   inset: 0;
   z-index: 0;
   display: block;
-  /* Se desvanece hacia los bordes y deja respirar el texto de abajo a la izquierda. */
-  -webkit-mask: radial-gradient(120% 90% at 70% 35%, #000 30%, transparent 85%);
-  mask: radial-gradient(120% 90% at 70% 35%, #000 30%, transparent 85%);
+  /* El desvanecido hacia los bordes se calcula al dibujar (ver Field.tsx). */
   animation: fieldIn 1600ms var(--ease-out) 200ms both;
 }
 @keyframes fieldIn {

@@ -145,10 +145,10 @@ const es = {
 
   experiencia: {
     titulo: 'Experiencia',
-    meta: '2025 — hoy',
+    meta: '2025 — 2026',
     formacion: 'Ingeniería de Sistemas, Universidad del Cauca.',
     items: [
-      { fechas: 'nov 2026 – hoy', cargo: 'Coordinador de Tecnología', lugar: 'Firma de riesgo financiero y fintech', logros: ['Coordino al equipo de desarrollo y armo propuestas técnicas.', 'Sigo programando las soluciones que propongo.'] },
+      { fechas: 'nov 2026 – dic 2026', cargo: 'Coordinador de Tecnología', lugar: 'Firma de riesgo financiero y fintech', logros: ['Coordiné al equipo de desarrollo y armé propuestas técnicas.', 'Seguí programando las soluciones que proponía.'] },
       { fechas: 'abr 2026 – nov 2026', cargo: 'Software Developer', lugar: 'Firma de riesgo financiero y fintech', logros: ['Core bancario, integraciones con centrales y reportes regulatorios.', 'Despliegue y monitoreo en AWS y Windows Server.'] },
       { fechas: 'nov 2025 – dic 2025', cargo: 'Full Stack & DevOps Engineer', lugar: 'Universidad del Cauca · Sistema de Puntos', logros: ['Pipeline CI/CD con GitHub Actions, Docker y Docker Compose.'] },
       { fechas: 'ago 2025 – abr 2026', cargo: 'Full Stack Engineer', lugar: 'Universidad del Cauca · Gestor documental', logros: ['Requisitos con usuarios; microservicios Spring Boot y React.'] },
@@ -314,10 +314,10 @@ const en: Content = {
 
   experiencia: {
     titulo: 'Experience',
-    meta: '2025 — now',
+    meta: '2025 — 2026',
     formacion: 'B.S. in Systems Engineering, Universidad del Cauca.',
     items: [
-      { fechas: 'Nov 2026 – now', cargo: 'Technology Coordinator', lugar: 'Financial risk and fintech firm', logros: ['I lead the development team and put together technical proposals.', 'I still build the solutions I propose.'] },
+      { fechas: 'Nov 2026 – Dec 2026', cargo: 'Technology Coordinator', lugar: 'Financial risk and fintech firm', logros: ['Led the development team and put together technical proposals.', 'Kept building the solutions I proposed.'] },
       { fechas: 'Apr 2026 – Nov 2026', cargo: 'Software Developer', lugar: 'Financial risk and fintech firm', logros: ['Banking core, credit bureau integrations and regulatory reporting.', 'Deployment and monitoring on AWS and Windows Server.'] },
       { fechas: 'Nov 2025 – Dec 2025', cargo: 'Full Stack & DevOps Engineer', lugar: 'Universidad del Cauca · Faculty points system', logros: ['CI/CD pipeline with GitHub Actions, Docker and Docker Compose.'] },
       { fechas: 'Aug 2025 – Apr 2026', cargo: 'Full Stack Engineer', lugar: 'Universidad del Cauca · Document management', logros: ['Requirements with users; Spring Boot and React microservices.'] },
