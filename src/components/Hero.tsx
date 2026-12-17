@@ -38,13 +38,8 @@ export function Hero({ nameRef }: { nameRef: RefObject<HTMLHeadingElement | null
       <Field />
 
       <div className={s.top}>
-        <a href="#inicio" className={s.signature}>
-          {l1}
-          <br />
-          {l2}
-        </a>
         <p className={`mono ${s.clock}`}>
-          Popayán, CO <span className={s.dot} aria-hidden="true" /> <time>{hora}</time>
+          Bogotá, CO <span className={s.dot} aria-hidden="true" /> <time>{hora}</time>
         </p>
       </div>
 

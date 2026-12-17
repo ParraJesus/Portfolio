@@ -2,13 +2,14 @@
 // empresa actual ni a sus clientes, sin CV ni tesis.
 
 export const persona = {
-  nombre: 'Jesús Gabriel Parra Dugarte',
-  lineas: ['Jesús Gabriel', 'Parra Dugarte'],
+  nombre: 'Gabriel Parra Dugarte',
+  nombreCorto: 'Gabriel Parra',
+  lineas: ['Gabriel', 'Parra Dugarte'],
   rolCorto: 'Ingeniero de software full stack',
   rol: 'Ingeniero de software full stack especializado en el sector financiero',
   resumen:
     'Llevo proyectos de principio a fin: levanto requisitos con el cliente, diseño la solución, la programo, la despliego y la monitoreo en producción.',
-  ciudad: 'Popayán, Colombia',
+  ciudad: 'Bogotá, Colombia',
   correo: 'jesusparrad712@gmail.com',
   telefono: { visible: '+57 317 561 8190', href: 'tel:+573175618190' },
   linkedin: 'https://www.linkedin.com/in/gabriel-parra-dugarte/',
@@ -65,8 +66,7 @@ export const experiencia = {
     { fechas: 'nov 2025 – dic 2025', cargo: 'Full Stack & DevOps Engineer', lugar: 'Universidad del Cauca · Sistema de Puntos', logros: ['Pipeline CI/CD con GitHub Actions, Docker y Docker Compose.'] },
     { fechas: 'ago 2025 – abr 2026', cargo: 'Full Stack Engineer', lugar: 'Universidad del Cauca · Gestor documental', logros: ['Requisitos con usuarios; microservicios Spring Boot y React.'] },
   ] as { fechas: string; cargo: string; lugar: string; logros: string[] }[],
-  formacion:
-    'Ingeniería de Sistemas, Universidad del Cauca · Certificaciones: AWS Fundamentals, Google Cloud Fundamentals, Data Engineering on GCP, Google Data Analytics, Full Stack Spring Boot + Angular, Cisco Networking.',
+  formacion: 'Ingeniería de Sistemas, Universidad del Cauca.',
 }
 
 export const enlacesExternos = [
@@ -80,8 +80,43 @@ export const enlacesExternos = [
 
 export const secciones = [
   { id: 'sobre', nombre: 'Sobre mí' },
+  { id: 'tareas', nombre: 'Lo que hago' },
   { id: 'produccion', nombre: 'En producción' },
   { id: 'habilidades', nombre: 'Habilidades' },
   { id: 'proyectos', nombre: 'Proyectos' },
   { id: 'experiencia', nombre: 'Experiencia' },
 ]
+
+// Tareas en las que me he desempeñado, de la base a la cima del edificio.
+export const tareas: { nombre: string; detalle: string }[] = [
+  { nombre: 'Levantamiento de requisitos', detalle: 'Reuniones con usuarios y clientes para entender qué necesitan, incluso en sitio.' },
+  { nombre: 'Propuestas y arquitectura', detalle: 'Diseño de servicios e integraciones; refactor del core hacia API Gateway.' },
+  { nombre: 'Desarrollo backend', detalle: 'APIs y microservicios en Java, C# y Python.' },
+  { nombre: 'Desarrollo frontend', detalle: 'Interfaces en React, Angular y Razor Pages.' },
+  { nombre: 'Integraciones y ETL', detalle: 'Centrales de riesgo por SOAP con firmas digitales y OTP; pipelines de datos.' },
+  { nombre: 'Pruebas', detalle: 'JUnit, Mockito y Postman.' },
+  { nombre: 'Despliegue y DevOps', detalle: 'Docker, CI/CD con GitHub Actions, AWS y Windows Server.' },
+  { nombre: 'Monitoreo', detalle: 'Seguimiento de los servicios en producción con CloudWatch.' },
+  { nombre: 'Automatización', detalle: 'Reportes regulatorios que pasaron de una semana a minutos y agentes de IA; certificado en RPA con Automation Anywhere.' },
+  { nombre: 'Coordinación de equipo', detalle: 'Coordino al equipo de desarrollo sin dejar de programar.' },
+]
+
+export const certificaciones = {
+  destacada: {
+    nombre: 'Certified Essentials Automation Professional',
+    emisor: 'Automation Anywhere',
+    fecha: 'dic 2026',
+    vigencia: 'Vigente hasta dic 2028',
+  },
+  items: [
+    { nombre: 'Data Engineering, Big Data, and Machine Learning on GCP', emisor: 'Coursera · Google Cloud', fecha: 'ene 2026' },
+    { nombre: 'AWS Fundamentals', emisor: 'Coursera · AWS', fecha: 'ene 2026' },
+    { nombre: 'Google Data Analytics Professional Certificate', emisor: 'Coursera · Google', fecha: 'ene 2026' },
+    { nombre: 'Google Cloud Fundamentals: Core Infrastructure', emisor: 'Coursera · Google Cloud', fecha: 'dic 2025' },
+    { nombre: 'Full Stack Empresarial con Spring Boot y Angular', emisor: 'DevSenior Code', fecha: 'nov 2025' },
+    { nombre: 'Cómo resolver problemas y tomar decisiones con eficacia', emisor: 'Coursera · UC Irvine', fecha: 'oct 2025' },
+    { nombre: 'Análisis Exploratorio de Datos en Python', emisor: 'SENA', fecha: 'sep 2025' },
+    { nombre: 'Introduction to Networks + Switching, Routing and Wireless Essentials', emisor: 'Cisco Networking Academy', fecha: 'jun 2025' },
+  ],
+  idioma: 'Inglés C1 · EF SET',
+}

@@ -2,6 +2,8 @@ import { useRef } from 'react'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
+import { Tower } from './components/Tower'
+import { Certifications } from './components/Certifications'
 import { Production } from './components/Production'
 import { Skills } from './components/Skills'
 import { Projects } from './components/Projects'
@@ -21,10 +23,12 @@ export default function App() {
       <main id="contenido">
         <Hero nameRef={nameRef} />
         <About />
+        <Tower />
         <Production />
         <Skills />
         <Projects />
         <Experience />
+        <Certifications />
         <Contact />
       </main>
       <Footer />

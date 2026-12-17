@@ -19,7 +19,7 @@
   color: #e9e8e3;
   text-decoration: none;
   overflow-wrap: anywhere;
-  background: linear-gradient(#5fa8ff, #5fa8ff) 0 100% / 0 1px no-repeat;
+  background: linear-gradient(var(--tint-light), var(--tint-light)) 0 100% / 0 1px no-repeat;
   transition: background-size 300ms var(--ease-snap), color 150ms ease-out;
 }
 .col a:hover { color: #fff; background-size: 100% 1px; }
@@ -34,7 +34,7 @@
   color: #8d8f8a;
 }
 .top { display: inline-flex; align-items: center; gap: 8px; color: #e9e8e3; text-decoration: none; }
-.top:hover { color: #5fa8ff; }
+.top:hover { color: var(--tint-light); }
 
 @media (max-width: 900px) {
   .inner { grid-template-columns: 1fr 1fr; }

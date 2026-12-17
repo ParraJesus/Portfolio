@@ -1,0 +1,46 @@
+/* La certificación de automatización va primero, sobre el tinte. */
+.featured {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 20px;
+  background: var(--tint);
+  color: #fff;
+  margin-bottom: 32px;
+}
+.tag { color: var(--tint-light); }
+.featuredName {
+  font-size: clamp(1.6rem, 3.6vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  max-width: 22ch;
+}
+.featuredMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  color: #d6def0;
+}
+.featuredMeta .mono { text-transform: none; letter-spacing: 0; font-size: 13px; }
+
+.list { list-style: none; border-top: 1px solid var(--rule); }
+.item {
+  display: grid;
+  grid-template-columns: 6fr 3fr 1fr;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.name { font-weight: 500; letter-spacing: -0.015em; }
+.issuer { color: var(--ink-3); }
+.date { color: var(--tint); justify-self: end; white-space: nowrap; }
+.lang { margin-top: 20px; color: var(--ink-3); }
+
+@media (max-width: 720px) {
+  .item { grid-template-columns: 1fr auto; }
+  .name { grid-column: 1 / -1; }
+  .date { justify-self: end; }
+}

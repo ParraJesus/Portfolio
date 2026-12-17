@@ -10,7 +10,7 @@ import s from './Field.module.css'
 const GAP = 56
 const SPOKES = 8
 const RADIUS = 210
-const TINT = '0, 104, 201'
+const TINT = '21, 46, 99'
 
 type Ripple = { x: number; y: number; t0: number }
 

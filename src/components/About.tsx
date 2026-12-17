@@ -2,16 +2,16 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { Section } from './Section'
 import s from './About.module.css'
 
-// Texto de "Sobre mí". Los tramos marcados son las etapas del flujo del hero.
+// Texto de "Sobre mí". Solo la frase del ciclo de vida va en azul.
 const tramos: [string, boolean][] = [
   ['Ingeniero de sistemas de la Universidad del Cauca, trabajando en el sector financiero desde 2025. Me reúno con usuarios y clientes para', false],
-  ['entender qué necesitan,', true],
+  ['entender qué necesitan,', false],
   ['convierto eso en propuestas técnicas y', false],
-  ['diseño servicios e integraciones', true],
+  ['diseño servicios e integraciones', false],
   ['seguras y confiables.', false],
   ['Construyo, pruebo y despliego', true],
   ['esas soluciones, automatizo los despliegues y', false],
-  ['vigilo que funcionen en producción.', true],
+  ['vigilo que funcionen en producción.', false],
   ['Hoy coordino un equipo de desarrollo sin dejar de programar.', false],
 ]
 

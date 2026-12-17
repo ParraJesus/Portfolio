@@ -26,7 +26,7 @@
 /* ---------- Fila superior ---------- */
 .top {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: flex-start;
   padding-top: 22px;
   animation: fadeUp 700ms var(--ease-out) 700ms both;
@@ -114,7 +114,7 @@
   text-decoration: none;
   transition: background-color 150ms ease-out, transform 160ms var(--ease-snap);
 }
-.primary:hover { background: var(--tint-ink); }
+.primary:hover { background: var(--tint-hover); }
 .primary:active { transform: scale(0.97); }
 .arrow { transition: transform 300ms var(--ease-snap); }
 @media (hover: hover) and (pointer: fine) {
@@ -207,9 +207,12 @@
   .side { align-self: stretch; }
 }
 
-@media (max-width: 860px) {
-  /* La píldora pasa a la derecha: la firma queda sola arriba a la izquierda. */
+@media (max-width: 1280px) {
+  /* La píldora ocupa el centro: la hora se oculta para no chocar con ella. */
   .clock { display: none; }
+}
+
+@media (max-width: 860px) {
   .steps {
     display: grid;
     grid-template-columns: repeat(3, auto);

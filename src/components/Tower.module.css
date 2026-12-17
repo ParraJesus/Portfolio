@@ -1,0 +1,134 @@
+/* Recorrido largo: la sección queda fija mientras se colocan los pisos. */
+.track {
+  position: relative;
+  height: calc(100svh + var(--n) * 26svh);
+  margin-top: -24px;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.figure { margin: 0; height: 100%; display: grid; place-items: center; }
+.svg { width: 100%; height: auto; max-height: 86svh; overflow: visible; }
+
+/* ---------- Suelo y luz ---------- */
+.ground { fill: rgba(255, 255, 255, 0.45); stroke: var(--rule); stroke-width: 1; }
+.grid { fill: none; stroke: rgba(21, 46, 99, 0.08); stroke-width: 1; }
+.shadow { fill: rgba(21, 46, 99, 0.1); }
+
+/* ---------- Grúa ---------- */
+.crane polyline { fill: none; stroke: var(--tint); stroke-width: 1.1; stroke-opacity: 0.5; stroke-linecap: round; }
+.crane .cable {
+  stroke-opacity: 0.8;
+  transform-box: fill-box;
+  transform-origin: top;
+  transform: scaleY(var(--k));
+  transition: transform 700ms var(--ease-out);
+}
+.hook rect { fill: var(--tint); }
+.hook {
+  transform: translateY(var(--hook));
+  transition: transform 700ms var(--ease-out);
+}
+
+/* ---------- Pisos ---------- */
+.floor polygon {
+  stroke: rgba(21, 46, 99, 0.24);
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+  transition: fill 450ms ease-out;
+}
+.top { fill: #ffffff; }
+.left { fill: #e5e4df; }
+.right { fill: #c9c8c1; }
+.bandLeft { fill: rgba(21, 46, 99, 0.1); }
+.bandRight { fill: rgba(21, 46, 99, 0.16); }
+
+/* El piso recién colocado toma el tinte; los demás quedan blancos bajo luz dura. */
+.floor[data-latest='true'] .top { fill: #3b5590; }
+.floor[data-latest='true'] .left { fill: #152e63; }
+.floor[data-latest='true'] .right { fill: #0d1f45; }
+.floor[data-latest='true'] .bandLeft,
+.floor[data-latest='true'] .bandRight { fill: rgba(255, 255, 255, 0.2); }
+
+.floor {
+  transition:
+    transform 700ms var(--ease-out),
+    opacity 350ms ease-out;
+}
+.floor[data-built='false'] {
+  opacity: 0;
+  transform: translateY(-56px);
+  transition:
+    transform 300ms ease-in,
+    opacity 200ms ease-in;
+}
+
+/* ---------- Leyenda ---------- */
+.legend { display: flex; flex-direction: column; gap: 20px; }
+.counter { color: var(--ink-3); font-size: 13px; }
+.counter span { color: var(--tint); font-size: 28px; letter-spacing: -0.02em; }
+
+.current { display: flex; flex-direction: column; gap: 8px; min-height: 140px; animation: swap 500ms var(--ease-out) both; }
+.currentName {
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  color: var(--tint);
+}
+.currentDetail { color: var(--ink-2); max-width: 40ch; }
+
+.list {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-3);
+  opacity: 0.45;
+  transition: opacity 300ms ease-out, color 300ms ease-out;
+}
+.list li[data-built='true'] { opacity: 1; color: var(--ink-2); }
+.list li[data-latest='true'] { color: var(--tint); }
+.list li[data-latest='true'] .name { font-weight: 500; }
+.name { font-size: 15px; }
+
+@keyframes swap {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 900px) {
+  .track { height: calc(100svh + var(--n) * 22svh); }
+  .sticky {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 80px 0 20px;
+  }
+  .svg { max-height: 44svh; }
+  .list { display: none; }
+  .current { min-height: 120px; }
+  .legend { gap: 10px; }
+}
+
+/* ---------- Menos movimiento: el edificio completo, sin fijar ni animar ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .track { height: auto; margin-top: 0; }
+  .sticky { position: static; height: auto; padding: 32px 0 0; }
+  .floor, .floor polygon, .crane .cable, .hook, .list li { transition: none; }
+  .current { animation: none; }
+  .list { display: block; }
+}
