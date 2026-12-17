@@ -25,6 +25,7 @@ export const enlacesExternos = [
 
 type Item = { nombre: string; detalle: string }
 type Cert = { nombre: string; emisor: string; anio: string }
+export type Icono = 'auto' | 'cloud' | 'data' | 'code' | 'net' | 'compass'
 
 const es = {
   meta: {
@@ -39,8 +40,6 @@ const es = {
     close: 'Cerrar',
     cta: 'Hablemos',
     newTab: '(abre en otra pestaña)',
-    githubLabel: 'GitHub de Gabriel Parra (abre en otra pestaña)',
-    linkedinLabel: 'LinkedIn de Gabriel Parra (abre en otra pestaña)',
     langLabel: 'Idioma',
     backTop: 'Volver arriba',
     siteSections: 'Secciones del sitio',
@@ -160,21 +159,22 @@ const es = {
     titulo: 'Certificaciones',
     meta: (n: number) => `${n} certificados · 2025–2026`,
     idioma: 'Inglés C1 · EF SET',
+    unidad: (n: number) => (n === 1 ? '1 certificado' : `${n} certificados`),
     grupos: [
-      { area: 'Automatización', items: [{ nombre: 'Essentials Automation Professional', emisor: 'Automation Anywhere', anio: '2026' }] },
-      { area: 'Nube', items: [
+      { area: 'Automatización', icono: 'auto', items: [{ nombre: 'Essentials Automation Professional', emisor: 'Automation Anywhere', anio: '2026' }] },
+      { area: 'Nube', icono: 'cloud', items: [
         { nombre: 'Data Engineering, Big Data & ML on GCP', emisor: 'Google Cloud', anio: '2026' },
         { nombre: 'AWS Fundamentals', emisor: 'AWS', anio: '2026' },
         { nombre: 'Google Cloud Fundamentals', emisor: 'Google Cloud', anio: '2025' },
       ] },
-      { area: 'Datos', items: [
+      { area: 'Datos', icono: 'data', items: [
         { nombre: 'Google Data Analytics', emisor: 'Google', anio: '2026' },
         { nombre: 'Análisis exploratorio en Python', emisor: 'SENA', anio: '2025' },
       ] },
-      { area: 'Desarrollo', items: [{ nombre: 'Full Stack con Spring Boot y Angular', emisor: 'DevSenior Code', anio: '2025' }] },
-      { area: 'Redes', items: [{ nombre: 'Introduction to Networks · SRWE', emisor: 'Cisco Networking Academy', anio: '2025' }] },
-      { area: 'Gestión', items: [{ nombre: 'Resolución de problemas y toma de decisiones', emisor: 'UC Irvine', anio: '2025' }] },
-    ] as { area: string; items: Cert[] }[],
+      { area: 'Desarrollo', icono: 'code', items: [{ nombre: 'Full Stack con Spring Boot y Angular', emisor: 'DevSenior Code', anio: '2025' }] },
+      { area: 'Redes', icono: 'net', items: [{ nombre: 'Introduction to Networks · SRWE', emisor: 'Cisco Networking Academy', anio: '2025' }] },
+      { area: 'Gestión', icono: 'compass', items: [{ nombre: 'Resolución de problemas y toma de decisiones', emisor: 'UC Irvine', anio: '2025' }] },
+    ] as { area: string; icono: Icono; items: Cert[] }[],
   },
 
   contacto: {
@@ -210,8 +210,6 @@ const en: Content = {
     close: 'Close',
     cta: "Let's talk",
     newTab: '(opens in a new tab)',
-    githubLabel: "Gabriel Parra's GitHub (opens in a new tab)",
-    linkedinLabel: "Gabriel Parra's LinkedIn (opens in a new tab)",
     langLabel: 'Language',
     backTop: 'Back to top',
     siteSections: 'Site sections',
@@ -330,20 +328,21 @@ const en: Content = {
     titulo: 'Certifications',
     meta: (n: number) => `${n} certificates · 2025–2026`,
     idioma: 'English C1 · EF SET',
+    unidad: (n: number) => (n === 1 ? '1 certificate' : `${n} certificates`),
     grupos: [
-      { area: 'Automation', items: [{ nombre: 'Essentials Automation Professional', emisor: 'Automation Anywhere', anio: '2026' }] },
-      { area: 'Cloud', items: [
+      { area: 'Automation', icono: 'auto', items: [{ nombre: 'Essentials Automation Professional', emisor: 'Automation Anywhere', anio: '2026' }] },
+      { area: 'Cloud', icono: 'cloud', items: [
         { nombre: 'Data Engineering, Big Data & ML on GCP', emisor: 'Google Cloud', anio: '2026' },
         { nombre: 'AWS Fundamentals', emisor: 'AWS', anio: '2026' },
         { nombre: 'Google Cloud Fundamentals', emisor: 'Google Cloud', anio: '2025' },
       ] },
-      { area: 'Data', items: [
+      { area: 'Data', icono: 'data', items: [
         { nombre: 'Google Data Analytics', emisor: 'Google', anio: '2026' },
         { nombre: 'Exploratory Data Analysis in Python', emisor: 'SENA', anio: '2025' },
       ] },
-      { area: 'Development', items: [{ nombre: 'Full Stack with Spring Boot and Angular', emisor: 'DevSenior Code', anio: '2025' }] },
-      { area: 'Networking', items: [{ nombre: 'Introduction to Networks · SRWE', emisor: 'Cisco Networking Academy', anio: '2025' }] },
-      { area: 'Management', items: [{ nombre: 'Problem Solving and Decision Making', emisor: 'UC Irvine', anio: '2025' }] },
+      { area: 'Development', icono: 'code', items: [{ nombre: 'Full Stack with Spring Boot and Angular', emisor: 'DevSenior Code', anio: '2025' }] },
+      { area: 'Networking', icono: 'net', items: [{ nombre: 'Introduction to Networks · SRWE', emisor: 'Cisco Networking Academy', anio: '2025' }] },
+      { area: 'Management', icono: 'compass', items: [{ nombre: 'Problem Solving and Decision Making', emisor: 'UC Irvine', anio: '2025' }] },
     ],
   },
 

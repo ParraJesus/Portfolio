@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { persona, type Lang } from '../content'
 import { useActiveSection } from '../hooks'
 import { useLang } from '../i18n'
-import { GitHubIcon, LinkedInIcon } from './Social'
 import s from './Header.module.css'
 
 const ids = ['sobre', 'tareas', 'produccion', 'habilidades', 'proyectos', 'experiencia']
@@ -54,9 +53,6 @@ export function Header() {
               </a>
             </li>
           ))}
-          <li className={s.onlyPhone}>
-            <a href="#contacto" onClick={() => setOpen(false)}>{t.ui.cta}</a>
-          </li>
         </ul>
         <button
           type="button"
@@ -78,12 +74,6 @@ export function Header() {
           <span data-on={lang === 'en'}>EN</span>
           <span data-on={lang === 'es'}>ES</span>
         </button>
-        <a className={s.icon} href={persona.github} target="_blank" rel="noopener" aria-label={t.ui.githubLabel}>
-          <GitHubIcon />
-        </a>
-        <a className={s.icon} href={persona.linkedin} target="_blank" rel="noopener" aria-label={t.ui.linkedinLabel}>
-          <LinkedInIcon />
-        </a>
         <a href="#contacto" className={s.cta}>{t.ui.cta}</a>
       </nav>
     </header>

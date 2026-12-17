@@ -102,18 +102,6 @@
 .cta:hover { background: var(--tint-hover); }
 .cta:active { transform: scale(0.97); }
 
-.icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  color: var(--ink-2);
-  transition: color 150ms ease-out, background-color 150ms ease-out, transform 160ms var(--ease-snap);
-}
-.icon:hover { color: var(--tint); background: var(--tint-soft); }
-.icon:active { transform: scale(0.94); }
-
 .lang {
   display: inline-flex;
   align-items: center;
@@ -133,8 +121,6 @@
 .lang span[data-on='true'] { color: #fff; background: var(--tint); }
 .lang:hover { background: var(--tint-soft); }
 .lang:active { transform: scale(0.95); }
-
-.onlyPhone { display: none; }
 
 .menu {
   display: none;
@@ -207,11 +193,8 @@
   /* En teléfonos el botón de menú queda solo con el icono. */
   .menuLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .menu { padding-left: 12px; padding-right: 12px; }
-  .icon { width: 30px; }
   .lang { padding: 0 4px; }
-  /* En teléfonos el botón de contacto pasa al menú desplegable. */
-  .cta { display: none; }
-  .onlyPhone { display: block; }
+  .cta { padding-left: 14px; padding-right: 14px; }
   .brand { padding: 0 12px; }
 }
 
@@ -224,6 +207,6 @@
   .pill, .brand { animation: fade 300ms linear both; }
   .mark { transition: opacity 200ms ease-out; }
   .links { transform: none !important; filter: none !important; }
-  .cta:active, .menu:active, .icon:active, .lang:active { transform: none; }
+  .cta:active, .menu:active, .lang:active { transform: none; }
 }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }

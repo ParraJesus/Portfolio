@@ -21,6 +21,9 @@ const H = 30 // alto de cada piso
 const LIFT = 64 // altura a la que cuelga el piso siguiente
 // Dirección de la sombra por unidad de altura (luz desde la izquierda, al frente).
 const SH: [number, number] = [0.5, -0.45]
+// Tramo del recorrido fijo en que se construye: pausa inicial y cierre antes de soltar.
+const START = 0.08
+const END = 0.92
 
 // Planta de cada piso: el edificio se escalona hacia arriba.
 const planta = (i: number): [number, number] => (i < 4 ? [220, 140] : i < 7 ? [184, 118] : i < 9 ? [148, 96] : [110, 72])
@@ -241,7 +244,8 @@ export function Tower() {
   const pisos = t.torre.pisos
   const N = pisos.length
   const trackRef = useRef<HTMLDivElement>(null)
-  const [built, setBuilt] = useState(N)
+  // Avance continuo en pisos (0 → N); se redondea a vigésimos para no renderizar de más.
+  const [prog, setProg] = useState(N)
   const [reduce, setReduce] = useState(false)
 
   useEffect(() => {
@@ -257,8 +261,10 @@ export function Tower() {
       raf = 0
       const r = track.getBoundingClientRect()
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)))
-      // Un tramo por piso, más uno inicial para ver el plano vacío.
-      setBuilt(Math.min(N, Math.floor(p * (N + 1))))
+      // Una pausa al fijarse la sección, un tramo por piso, y el último cierra
+      // justo antes de soltar el pin.
+      const q = Math.min(1, Math.max(0, (p - START) / (END - START))) * N
+      setProg(Math.round(q * 20) / 20)
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
     update()
@@ -277,14 +283,18 @@ export function Tower() {
     if (!track) return
     const top = track.getBoundingClientRect().top + window.scrollY
     const span = track.offsetHeight - window.innerHeight
-    window.scrollTo({ top: top + span * ((i + 1.5) / (N + 1)), behavior: reduce ? 'auto' : 'smooth' })
+    const p = START + ((i + 1) / N) * (END - START)
+    window.scrollTo({ top: top + span * Math.min(p, END), behavior: reduce ? 'auto' : 'smooth' })
   }
 
+  const built = Math.min(N, Math.floor(prog + 1e-6))
   const done = built >= N
+  // El piso siguiente baja colgado solo en la segunda parte de su tramo.
+  const lowering = !done && prog - built >= 0.3
   const actual = built > 0 ? pisos[built - 1] : null
   const craneTop = N * H + 84
-  const hookY = done ? craneTop - 40 : built * H + H - 2 + LIFT + 26
-  const stateOf = (i: number) => (i < built - 1 ? 'built' : i === built - 1 ? 'latest' : i === built ? 'hanging' : 'future')
+  const hookY = lowering ? built * H + H - 2 + LIFT + 26 : craneTop - 40
+  const stateOf = (i: number) => (i < built - 1 ? 'built' : i === built - 1 ? 'latest' : i === built && lowering ? 'hanging' : 'future')
 
   // Árboles: los del fondo se pintan antes que el edificio.
   const behind = TREES.filter((tr) => tr.x + tr.z < 0)

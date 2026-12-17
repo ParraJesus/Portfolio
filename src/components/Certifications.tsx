@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { useLang } from '../i18n'
+import { Seal } from './Seal'
 import { Section } from './Section'
 import s from './Certifications.module.css'
 
@@ -15,14 +16,14 @@ export function Certifications() {
         {grupos.map((g, i) => (
           <li
             key={i}
-            className={s.card}
+            className={`${s.card} seal-host`}
             data-size={g.items.length}
             data-reveal
             style={{ '--i': i % 3 } as CSSProperties}
           >
             <div className={s.head}>
               <h3 className={s.area}>{g.area}</h3>
-              <span className={`mono ${s.count}`} aria-hidden="true">{String(g.items.length).padStart(2, '0')}</span>
+              <Seal id={`seal-${i}`} label={g.area} sub={t.certificaciones.unidad(g.items.length)} icon={g.icono} />
             </div>
             <ul className={s.items}>
               {g.items.map((c, j) => (
