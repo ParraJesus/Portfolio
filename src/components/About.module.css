@@ -1,0 +1,33 @@
+.text {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+
+/* Subrayado grueso que se dibuja en orden, como el pulso del hero. */
+.mark {
+  color: var(--ink);
+  background-color: transparent;
+  background-image: linear-gradient(var(--tone-fill), var(--tone-fill));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.32em;
+  padding: 0 0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+:global(.js) .mark {
+  background-size: 0% 0.32em;
+  transition: background-size 700ms var(--ease-out);
+  transition-delay: calc(400ms + var(--n) * 160ms);
+}
+:global(.js) :global(.is-in) .mark { background-size: 100% 0.32em; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js) .mark { transition: none; background-size: 100% 0.32em; }
+}

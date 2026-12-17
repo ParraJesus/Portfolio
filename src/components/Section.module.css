@@ -1,0 +1,74 @@
+.section {
+  position: relative;
+  background: var(--surface);
+  border-top: 1px solid var(--rule-soft);
+  --carve: var(--tone-ink);
+}
+
+/* Patrón de líneas, casi blanco, en el color del título de la sección. */
+.pattern { overflow: clip; }
+.pattern::before {
+  content: '';
+  position: absolute;
+  inset: -80px 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--tone-pattern);
+  opacity: 0.07;
+  -webkit-mask: url('/pattern.svg') 0 0 / 240px repeat;
+  mask: url('/pattern.svg') 0 0 / 240px repeat;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(80px, 11vw, 136px) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 48px);
+}
+
+.title {
+  font-size: clamp(3rem, 6.4vw, 5rem);
+}
+
+.intro {
+  margin-top: 14px;
+  max-width: 62ch;
+  color: var(--ink-3);
+  font-size: 17px;
+}
+
+/* Variante editorial: título fijo a la izquierda mientras se recorre la lista. */
+@media (min-width: 980px) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(260px, 4fr) 8fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .split .head {
+    position: sticky;
+    top: 112px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .title { animation: wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .pattern::before { animation: drift linear both; animation-timeline: view(); }
+}
+
+@keyframes wipe {
+  from { clip-path: inset(-10% -4% 110% -4%); transform: translateY(12px); }
+  to { clip-path: inset(-10% -4% -10% -4%); transform: none; }
+}
+@keyframes drift {
+  from { transform: translateY(-50px); }
+  to { transform: translateY(50px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title, .pattern::before { animation: none; }
+}
