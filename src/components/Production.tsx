@@ -1,13 +1,15 @@
 import type { CSSProperties } from 'react'
-import { produccion } from '../content'
+import { useLang } from '../i18n'
 import { Arrow } from './Arrow'
 import { Section } from './Section'
 import s from './Production.module.css'
 
 export function Production() {
+  const { t } = useLang()
+  const produccion = t.produccion
   const enLinea = produccion.items.filter((x) => x.url).length
   return (
-    <Section id="produccion" title="En producción" meta={`${enLinea} sitios publicados`} intro={produccion.intro} layout="split">
+    <Section id="produccion" title={produccion.titulo} meta={produccion.meta(enLinea)} intro={produccion.intro} layout="split">
       <ul className={s.list}>
         {produccion.items.map((x, i) => {
           const body = (
@@ -25,7 +27,7 @@ export function Production() {
               {x.url ? (
                 <a className={s.row} href={x.url} target="_blank" rel="noopener">
                   {body}
-                  <span className="sr-only"> (abre en otra pestaña)</span>
+                  <span className="sr-only"> {t.ui.newTab}</span>
                 </a>
               ) : (
                 <div className={s.row}>{body}</div>

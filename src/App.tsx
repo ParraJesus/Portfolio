@@ -11,14 +11,16 @@ import { Experience } from './components/Experience'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { useRevealOnScroll } from './hooks'
+import { useLang } from './i18n'
 
 export default function App() {
   const nameRef = useRef<HTMLHeadingElement>(null)
   useRevealOnScroll()
+  const { t } = useLang()
 
   return (
     <>
-      <a className="skip" href="#contenido">Saltar al contenido</a>
+      <a className="skip" href="#contenido">{t.ui.skip}</a>
       <Header />
       <main id="contenido">
         <Hero nameRef={nameRef} />

@@ -11,7 +11,8 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   padding-top: 20px;
 }
 /* La regla se traza de izquierda a derecha cuando la sección entra. */

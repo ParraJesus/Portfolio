@@ -1,14 +1,16 @@
 import type { CSSProperties } from 'react'
-import { proyectos } from '../content'
+import { useLang } from '../i18n'
 import { Section } from './Section'
 import s from './Projects.module.css'
 
 export function Projects() {
+  const { t } = useLang()
+  const proyectos = t.proyectos
   return (
-    <Section id="proyectos" title="Proyectos" meta={`${proyectos.items.length} proyectos`} intro={proyectos.nota}>
+    <Section id="proyectos" title={proyectos.titulo} meta={proyectos.meta(proyectos.items.length)} intro={proyectos.nota}>
       <ul className={s.list}>
         {proyectos.items.map((p, i) => (
-          <li key={p.titulo} data-reveal style={{ '--i': i % 4 } as CSSProperties}>
+          <li key={i} data-reveal style={{ '--i': i % 4 } as CSSProperties}>
             <article className={s.item}>
               <p className={`mono ${s.context}`}>{p.contexto}</p>
               <h3 className={s.title}>{p.titulo}</h3>

@@ -1,38 +1,41 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef } from 'react'
+import { useLang } from '../i18n'
 import { Section } from './Section'
 import s from './About.module.css'
 
-// Texto de "Sobre mí". Solo la frase del ciclo de vida va en azul.
-const tramos: [string, boolean][] = [
-  ['Ingeniero de sistemas de la Universidad del Cauca, trabajando en el sector financiero desde 2025. Me reúno con usuarios y clientes para', false],
-  ['entender qué necesitan,', false],
-  ['convierto eso en propuestas técnicas y', false],
-  ['diseño servicios e integraciones', false],
-  ['seguras y confiables.', false],
-  ['Construyo, pruebo y despliego', true],
-  ['esas soluciones, automatizo los despliegues y', false],
-  ['vigilo que funcionen en producción.', false],
-  ['Hoy coordino un equipo de desarrollo sin dejar de programar.', false],
-]
-
-const palabras = tramos.flatMap(([t, clave]) => t.split(' ').map((w) => ({ w, clave })))
-
-/** El texto se va entintando palabra por palabra a medida que se recorre. */
+/*
+  El párrafo se entinta en orden de lectura a medida que se recorre. Cada tramo es un
+  solo <span> con un degradado recortado al texto: un inline con fondo se pinta como si
+  sus líneas fueran una sola, así que el degradado avanza palabra a palabra sin partir
+  el texto en pedazos (y el traductor del navegador lo puede traducir entero).
+*/
 export function About() {
+  const { t } = useLang()
   const ref = useRef<HTMLParagraphElement>(null)
+  const tramos = t.sobreMi
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (reduce.matches) return
+    const spans = [...el.querySelectorAll<HTMLElement>('[data-tramo]')]
+    const total = tramos.reduce((n, [x]) => n + x.length, 0)
+    const rangos = tramos.reduce<[number, number][]>((acc, [x]) => {
+      const a = acc.length ? acc[acc.length - 1][1] : 0
+      acc.push([a, a + x.length / total])
+      return acc
+    }, [])
     let raf = 0
     const update = () => {
       raf = 0
       const r = el.getBoundingClientRect()
       const vh = window.innerHeight
-      const p = (vh * 0.82 - r.top) / (r.height + vh * 0.25)
-      el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4))
+      const p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height + vh * 0.2)))
+      spans.forEach((sp, i) => {
+        const [a, b] = rangos[i]
+        sp.style.setProperty('--q', Math.min(1, Math.max(0, (p - a) / (b - a))).toFixed(4))
+      })
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
     update()
@@ -43,15 +46,13 @@ export function About() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [tramos])
 
   return (
-    <Section id="sobre" title="Sobre mí">
-      <p ref={ref} className={s.text} style={{ '--n': palabras.length } as CSSProperties}>
-        {palabras.map(({ w, clave }, i) => (
-          <span key={i} className={clave ? `${s.word} ${s.key}` : s.word} style={{ '--i': i } as CSSProperties}>
-            {w}{' '}
-          </span>
+    <Section id="sobre" title={t.sobreTitulo}>
+      <p ref={ref} className={s.text}>
+        {tramos.map(([texto, clave], i) => (
+          <span key={i} data-tramo className={clave ? `${s.ink} ${s.key}` : s.ink}>{texto}</span>
         ))}
       </p>
     </Section>

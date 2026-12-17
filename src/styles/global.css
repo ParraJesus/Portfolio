@@ -2,7 +2,7 @@
 @import '@fontsource-variable/geist-mono/wght.css';
 
 /*
-  Un solo tinte (#152e63) sobre neutros cálidos. La tipografía es una grotesca
+  Un solo tinte (#1170cf) sobre neutros cálidos. La tipografía es una grotesca
   de trazo preciso (Geist) con tracking cerrado en los tamaños grandes; la mono
   se reserva para datos: fechas, dominios, stacks y horas.
 */
@@ -15,12 +15,12 @@
   --rule: rgba(20, 21, 24, 0.14);
   --rule-strong: rgba(20, 21, 24, 0.28);
 
-  --tint: #152e63;
-  --tint-ink: #0d1f45;
-  --tint-hover: #1f3f80;
-  --tint-soft: rgba(21, 46, 99, 0.08);
-  --tint-line: rgba(21, 46, 99, 0.35);
-  --tint-light: #8fa6d6;
+  --tint: #1170cf;
+  --tint-ink: #0a58a8;
+  --tint-hover: #0b5fb3;
+  --tint-soft: rgba(17, 112, 207, 0.08);
+  --tint-line: rgba(17, 112, 207, 0.35);
+  --tint-light: #9cc6f0;
 
   --font-sans: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;

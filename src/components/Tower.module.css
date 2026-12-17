@@ -1,7 +1,7 @@
 /* Recorrido largo: la sección queda fija mientras se colocan los pisos. */
 .track {
   position: relative;
-  height: calc(100svh + var(--n) * 26svh);
+  height: calc(100svh + (var(--n) + 1) * 30svh);
   margin-top: -24px;
 }
 .sticky {
@@ -9,126 +9,218 @@
   top: 0;
   height: 100svh;
   display: grid;
-  grid-template-columns: 7fr 5fr;
+  grid-template-columns: 7fr 4fr;
   align-items: center;
   gap: 40px;
+  padding-top: 64px;
 }
 
-.figure { margin: 0; height: 100%; display: grid; place-items: center; }
-.svg { width: 100%; height: auto; max-height: 86svh; overflow: visible; }
+.figure { margin: 0; height: 100%; min-height: 0; display: grid; place-items: center; }
+.svg { width: 100%; height: auto; max-height: 82svh; overflow: visible; }
 
-/* ---------- Suelo y luz ---------- */
-.ground { fill: rgba(255, 255, 255, 0.45); stroke: var(--rule); stroke-width: 1; }
-.grid { fill: none; stroke: rgba(21, 46, 99, 0.08); stroke-width: 1; }
-.shadow { fill: rgba(21, 46, 99, 0.1); }
+/* ---------- Suelo, plaza y parque ---------- */
+.ground { fill: #f7f7f3; stroke: var(--rule); stroke-width: 1; }
+.lawn { fill: #dce9f6; stroke: rgba(17, 112, 207, 0.16); stroke-width: 1; }
+.pool { fill: #a6c9ee; stroke: rgba(17, 112, 207, 0.35); stroke-width: 1; }
+.poolLine { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; opacity: 0.8; }
+.plaza { fill: #fcfcfa; stroke: var(--rule); stroke-width: 1; }
+.paving { fill: none; stroke: rgba(20, 21, 24, 0.07); stroke-width: 1; }
+
+.shadow { fill: rgba(17, 112, 207, 0.14); transition: opacity 600ms ease-out; }
+.shadow[data-shown='false'] { opacity: 0; }
+
+/* Árboles de bajo poligonaje: cara iluminada y cara en sombra. */
+.tree {
+  transform-box: view-box;
+  transition: transform 700ms var(--ease-out), opacity 300ms ease-out;
+}
+.tree[data-shown='false'] { transform: scale(0); opacity: 0; }
+.treeShadow { fill: rgba(17, 112, 207, 0.12); }
+.trunk { fill: none; stroke: #8b8d91; stroke-width: 2.2; stroke-linecap: round; }
+.coneL, .ballL { fill: #b5d3f1; }
+.coneR, .ballR { fill: #70a9e2; }
 
 /* ---------- Grúa ---------- */
-.crane polyline { fill: none; stroke: var(--tint); stroke-width: 1.1; stroke-opacity: 0.5; stroke-linecap: round; }
-.crane .cable {
-  stroke-opacity: 0.8;
+.steel { fill: none; stroke: var(--tint); stroke-width: 1.4; stroke-linecap: round; }
+.lattice { fill: none; stroke: var(--tint); stroke-width: 0.8; stroke-opacity: 0.55; }
+.tie { fill: none; stroke: var(--tint); stroke-width: 0.9; stroke-opacity: 0.7; }
+.cLeft, .cRight, .cTop { stroke: rgba(17, 112, 207, 0.4); stroke-width: 0.6; }
+.cBase .cLeft { fill: #e2e1dc; }
+.cBase .cRight { fill: #c9c8c1; }
+.cBase .cTop { fill: #f2f1ed; }
+.cWeight .cLeft { fill: var(--tint); }
+.cWeight .cRight { fill: #0b5aa8; }
+.cWeight .cTop { fill: #599bdd; }
+.cCab .cLeft { fill: #fff; }
+.cCab .cRight { fill: #a6c9ee; }
+.cCab .cTop { fill: #fff; }
+
+.cable {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1;
   transform-box: fill-box;
   transform-origin: top;
-  transform: scaleY(var(--k));
-  transition: transform 700ms var(--ease-out);
+  transition: transform 900ms var(--ease-out);
 }
+.hook { transition: transform 900ms var(--ease-out); }
 .hook rect { fill: var(--tint); }
-.hook {
-  transform: translateY(var(--hook));
-  transition: transform 700ms var(--ease-out);
-}
+.hook path { stroke: var(--ink-2); stroke-width: 1.4; stroke-linecap: round; }
 
 /* ---------- Pisos ---------- */
 .floor polygon {
-  stroke: rgba(21, 46, 99, 0.24);
+  stroke: rgba(17, 112, 207, 0.22);
   stroke-width: 0.75;
   stroke-linejoin: round;
-  transition: fill 450ms ease-out;
+  transition: fill 500ms ease-out;
 }
 .top { fill: #ffffff; }
-.left { fill: #e5e4df; }
-.right { fill: #c9c8c1; }
-.bandLeft { fill: rgba(21, 46, 99, 0.1); }
-.bandRight { fill: rgba(21, 46, 99, 0.16); }
+.left { fill: #eeede8; }
+.right { fill: #d6d5ce; }
+.bandL { fill: rgba(17, 112, 207, 0.16); }
+.bandR { fill: rgba(17, 112, 207, 0.3); }
+.mullion { fill: none; stroke: rgba(255, 255, 255, 0.75); stroke-width: 0.8; }
+.antenna { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.beacon { fill: var(--tint); animation: blink 1.6s steps(1) infinite; }
 
-/* El piso recién colocado toma el tinte; los demás quedan blancos bajo luz dura. */
-.floor[data-latest='true'] .top { fill: #3b5590; }
-.floor[data-latest='true'] .left { fill: #152e63; }
-.floor[data-latest='true'] .right { fill: #0d1f45; }
-.floor[data-latest='true'] .bandLeft,
-.floor[data-latest='true'] .bandRight { fill: rgba(255, 255, 255, 0.2); }
+/* El piso recién colocado toma el tinte. */
+.floor[data-state='latest'] .top { fill: #599bdd; }
+.floor[data-state='latest'] .left { fill: #1170cf; }
+.floor[data-state='latest'] .right { fill: #0b5aa8; }
+.floor[data-state='latest'] .bandL,
+.floor[data-state='latest'] .bandR { fill: rgba(255, 255, 255, 0.24); }
+.floor[data-state='latest'] .mullion { stroke: rgba(255, 255, 255, 0.4); }
+
+.sling { opacity: 0; transition: opacity 250ms ease-out; }
+.sling polyline { fill: none; stroke: var(--ink-2); stroke-width: 0.7; }
+.floor[data-state='hanging'] .sling { opacity: 1; transition-delay: 300ms; }
 
 .floor {
   transition:
-    transform 700ms var(--ease-out),
-    opacity 350ms ease-out;
+    transform 900ms var(--ease-out),
+    opacity 400ms ease-out;
 }
-.floor[data-built='false'] {
-  opacity: 0;
-  transform: translateY(-56px);
-  transition:
-    transform 300ms ease-in,
-    opacity 200ms ease-in;
+.floor[data-state='hanging'] { transform: translateY(-64px); }
+.floor[data-state='future'] { transform: translateY(-220px); opacity: 0; }
+
+/* Los pisos que faltan, como plano punteado. */
+.ghost polygon {
+  fill: rgba(17, 112, 207, 0.025);
+  stroke: rgba(17, 112, 207, 0.42);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 4;
 }
+.ghost { transition: opacity 400ms ease-out; }
+.ghost[data-shown='false'] { opacity: 0; }
 
 /* ---------- Leyenda ---------- */
-.legend { display: flex; flex-direction: column; gap: 20px; }
-.counter { color: var(--ink-3); font-size: 13px; }
-.counter span { color: var(--tint); font-size: 28px; letter-spacing: -0.02em; }
+.legend { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 
-.current { display: flex; flex-direction: column; gap: 8px; min-height: 140px; animation: swap 500ms var(--ease-out) both; }
+.progressRow { display: flex; align-items: center; gap: 16px; }
+.counter { color: var(--ink-3); font-size: 13px; white-space: nowrap; }
+.counter span { color: var(--tint-ink); font-size: 26px; letter-spacing: -0.02em; }
+.bar { flex: 1; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; }
+.bar span {
+  height: 6px;
+  border-radius: 2px;
+  background: var(--rule);
+  transition: background-color 300ms ease-out, transform 300ms var(--ease-out);
+}
+.bar span[data-on='true'] { background: var(--tint-line); }
+.bar span[data-latest='true'] { background: var(--tint); transform: scaleY(1.6); }
+
+.current { display: flex; flex-direction: column; gap: 6px; min-height: 92px; animation: swap 500ms var(--ease-out) both; }
 .currentName {
-  font-size: clamp(1.75rem, 3vw, 2.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
   font-weight: 500;
   color: var(--tint);
 }
-.currentDetail { color: var(--ink-2); max-width: 40ch; }
+.currentDetail { color: var(--ink-2); font-size: 18px; letter-spacing: -0.01em; }
 
-.list {
-  list-style: none;
-  border-top: 1px solid var(--rule);
-}
-.list li {
+.list { list-style: none; border-top: 1px solid var(--rule); }
+.list li { border-bottom: 1px solid var(--rule); }
+.list button {
+  width: 100%;
   display: flex;
   align-items: baseline;
   gap: 14px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 7px 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
   color: var(--ink-3);
-  opacity: 0.45;
-  transition: opacity 300ms ease-out, color 300ms ease-out;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 300ms ease-out, color 300ms ease-out, background-color 150ms ease-out;
 }
-.list li[data-built='true'] { opacity: 1; color: var(--ink-2); }
-.list li[data-latest='true'] { color: var(--tint); }
+.list li[data-built='true'] button { opacity: 1; color: var(--ink-2); }
+.list li[data-latest='true'] button { color: var(--tint-ink); }
 .list li[data-latest='true'] .name { font-weight: 500; }
+@media (hover: hover) {
+  .list button:hover { opacity: 1; background: var(--tint-soft); color: var(--tint-ink); }
+}
 .name { font-size: 15px; }
 
+/* Pista de desplazamiento sin texto: un ratón con la rueda bajando. */
+.hint { display: block; height: 30px; transition: opacity 400ms ease-out; }
+.hint[data-done='true'] { opacity: 0; }
+.mouse {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 28px;
+  border: 1.5px solid var(--tint);
+  border-radius: 10px;
+}
+.mouse::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 3px;
+  height: 6px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--tint);
+  animation: wheel 1.6s var(--ease-out) infinite;
+}
+
+@keyframes wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(9px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
 @keyframes swap {
   from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
   to { opacity: 1; transform: none; filter: none; }
 }
+@keyframes blink { 50% { opacity: 0.15; } }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 900px) {
-  .track { height: calc(100svh + var(--n) * 22svh); }
+  .track { height: calc(100svh + (var(--n) + 1) * 24svh); }
   .sticky {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 1fr) auto;
     gap: 8px;
-    padding: 80px 0 20px;
+    padding: 76px 0 24px;
   }
-  .svg { max-height: 44svh; }
+  .svg { max-height: 50svh; }
   .list { display: none; }
-  .current { min-height: 120px; }
-  .legend { gap: 10px; }
+  .current { min-height: 70px; }
+  .legend { gap: 12px; }
+  .hint { position: absolute; right: 0; bottom: 24px; }
 }
 
 /* ---------- Menos movimiento: el edificio completo, sin fijar ni animar ---------- */
 @media (prefers-reduced-motion: reduce) {
   .track { height: auto; margin-top: 0; }
-  .sticky { position: static; height: auto; padding: 32px 0 0; }
-  .floor, .floor polygon, .crane .cable, .hook, .list li { transition: none; }
-  .current { animation: none; }
+  .sticky { position: static; height: auto; padding: 24px 0 0; }
+  .floor, .floor polygon, .cable, .hook, .tree, .shadow, .ghost, .list button, .bar span { transition: none; }
+  .current, .beacon, .mouse::after { animation: none; }
+  .hint { display: none; }
   .list { display: block; }
 }
