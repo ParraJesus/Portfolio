@@ -1,42 +1,37 @@
-@import '@fontsource/bebas-neue/latin-400.css';
-@import '@fontsource/space-grotesk/latin-500.css';
-@import '@fontsource/space-grotesk/latin-600.css';
-@import '@fontsource/space-grotesk/latin-700.css';
-@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
 
+/*
+  Un solo tinte (#0068c9) sobre neutros cálidos. La tipografía es una grotesca
+  de trazo preciso (Geist) con tracking cerrado en los tamaños grandes; la mono
+  se reserva para datos: fechas, dominios, stacks y horas.
+*/
 :root {
-  --paper: #fafaf8;
-  --surface: #ffffff;
-  --ink: #1a1d21;
-  --ink-2: #3a3e44;
-  --ink-3: #4a4e54;
-  --ink-4: #6b6f76;
-  --rule: #d9d9d3;
-  --rule-soft: #ecece8;
+  --paper: #efeee9;
+  --paper-2: #e7e6e0;
+  --ink: #141518;
+  --ink-2: #3b3d42;
+  --ink-3: #5d5f64;
+  --rule: rgba(20, 21, 24, 0.14);
+  --rule-strong: rgba(20, 21, 24, 0.28);
 
-  --font-display: 'Bebas Neue', 'Space Grotesk', sans-serif;
-  --font-head: 'Space Grotesk', 'Inter Variable', system-ui, sans-serif;
-  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --tint: #0068c9;
+  --tint-ink: #00539f;
+  --tint-soft: rgba(0, 104, 201, 0.08);
+  --tint-line: rgba(0, 104, 201, 0.35);
+
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --shadow-raised: 0 3px 6px rgba(20, 24, 30, 0.14), 0 10px 24px rgba(20, 24, 30, 0.2);
-  --shadow-lifted: 0 4px 8px rgba(20, 24, 30, 0.16), 0 14px 30px rgba(20, 24, 30, 0.24);
-
-  --gutter: clamp(20px, 4vw, 40px);
-  --max: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --max: 1280px;
 
   color-scheme: light;
 }
-
-/* Paletas por tono: --ink oscuro para texto, --fill vivo para superficies. */
-[data-tone='blue'] { --tone-ink: #0033a0; --tone-fill: #5aa9ff; --tone-soft: #7cc0ff; --tone-pattern: #2f6bff; }
-[data-tone='orange'] { --tone-ink: #7a3300; --tone-fill: #ffa53d; --tone-soft: #ff8f3a; --tone-pattern: #ff8f3a; }
-[data-tone='green'] { --tone-ink: #0b5e2e; --tone-fill: #4cd98a; --tone-soft: #6be3a0; --tone-pattern: #1fbf6a; }
-[data-tone='red'] { --tone-ink: #8b0a00; --tone-fill: #ff5a4e; --tone-soft: #ff6b5e; --tone-pattern: #ff5a4e; }
-[data-tone='purple'] { --tone-ink: #3e1f8c; --tone-fill: #a98bff; --tone-soft: #bba3ff; --tone-pattern: #8a63ff; }
-[data-tone='yellow'] { --tone-ink: #6b4e00; --tone-fill: #ffd23f; --tone-soft: #ffc94d; --tone-pattern: #e0a800; }
 
 *,
 *::before,
@@ -44,74 +39,78 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 88px;
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: #b9bbb5 var(--paper);
+  scrollbar-color: #b8b7b1 var(--paper);
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.55;
+  font-feature-settings: 'ss01', 'cv11';
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-h3 { font-family: var(--font-head); font-weight: 600; letter-spacing: -0.015em; }
+h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; }
-img { display: block; max-width: 100%; }
 
-a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { color: #0033a0; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 
-::selection { background: #ffad33; color: var(--ink); }
+::selection { background: var(--tint); color: #fff; }
 
-:where(a, button, input, textarea, summary):focus-visible {
-  outline: 3px solid #2f6bff;
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--tint);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 input, textarea, button { font: inherit; color: inherit; }
-input, textarea { caret-color: #2f6bff; }
+input, textarea { caret-color: var(--tint); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Títulos tallados: la letra lleva su propia sombra interior, no la proyecta al fondo.
-   El padding superior evita que Bebas recorte las tildes. */
-.carved {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1.02;
-  padding-top: 0.14em;
-  margin-top: -0.14em;
-  padding-bottom: 0.04em;
-  color: transparent;
-  background-color: var(--carve, var(--ink));
-  -webkit-background-clip: text;
-  background-clip: text;
-  text-shadow: 0 2px 3px rgba(255, 255, 255, 0.45);
+.skip {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-180%);
+  transition: transform 200ms var(--ease-snap);
 }
+.skip:focus-visible { transform: none; }
 
-/* Aparición de listas al entrar en pantalla. Sin JS el contenido queda visible. */
+/* Aparición al entrar en pantalla. Sin JS el contenido queda visible. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  filter: blur(4px);
+  transform: translateY(20px);
+  filter: blur(6px);
   transition:
-    opacity 600ms var(--ease-out),
-    transform 700ms var(--ease-out),
-    filter 600ms var(--ease-out);
+    opacity 700ms var(--ease-out),
+    transform 800ms var(--ease-out),
+    filter 700ms var(--ease-out);
   transition-delay: calc(min(var(--i, 0), 6) * 70ms);
 }
 .js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
@@ -120,19 +119,3 @@ input, textarea { caret-color: #2f6bff; }
   html { scroll-behavior: auto; }
   .js [data-reveal] { transform: none; filter: none; transition: opacity 300ms linear; transition-delay: 0ms; }
 }
-
-.skip {
-  position: fixed;
-  left: 16px;
-  top: 12px;
-  z-index: 50;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  transform: translateY(-160%);
-  transition: transform 200ms var(--ease-snap);
-}
-.skip:focus-visible { transform: none; color: #fff; }

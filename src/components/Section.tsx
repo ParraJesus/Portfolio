@@ -1,32 +1,28 @@
 import type { ReactNode } from 'react'
-import type { Tone } from '../content'
 import s from './Section.module.css'
 
 type Props = {
   id: string
-  tone: Tone
   title: string
+  meta?: string
   intro?: string
-  pattern?: boolean
   layout?: 'stack' | 'split'
   children: ReactNode
 }
 
-/** Sección con título tallado y, si se pide, el patrón de líneas en el color del título. */
-export function Section({ id, tone, title, intro, pattern = false, layout = 'stack', children }: Props) {
+/** Sección con una regla que se traza, el título a la izquierda y un dato breve a la derecha. */
+export function Section({ id, title, meta, intro, layout = 'stack', children }: Props) {
   return (
-    <section
-      id={id}
-      data-tone={tone}
-      className={`${s.section} ${pattern ? s.pattern : ''}`}
-      aria-labelledby={`${id}-titulo`}
-    >
-      <div className={`${s.inner} ${layout === 'split' ? s.split : ''}`}>
-        <header className={s.head}>
-          <h2 id={`${id}-titulo`} className={`carved ${s.title}`}>{title}</h2>
-          {intro && <p className={s.intro}>{intro}</p>}
+    <section id={id} className={s.section} aria-labelledby={`${id}-titulo`}>
+      <div className={s.inner}>
+        <header className={s.head} data-reveal>
+          <h2 id={`${id}-titulo`} className={s.title}>{title}</h2>
+          {meta && <p className={`mono ${s.meta}`}>{meta}</p>}
         </header>
-        <div className={s.body}>{children}</div>
+        <div className={`${s.body} ${layout === 'split' ? s.split : ''}`}>
+          {intro && <p className={s.intro} data-reveal>{intro}</p>}
+          <div className={s.content}>{children}</div>
+        </div>
       </div>
     </section>
   )

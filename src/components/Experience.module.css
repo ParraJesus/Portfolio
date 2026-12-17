@@ -1,64 +1,34 @@
-.timeline {
-  position: relative;
+.list { list-style: none; border-top: 1px solid var(--rule); }
+.item {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 8px 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.dates { color: var(--tint-ink); padding-top: 6px; font-variant-numeric: tabular-nums; }
+.body { display: flex; flex-direction: column; gap: 4px; }
+.role { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 500; }
+.place { color: var(--ink-2); }
+.points {
   list-style: none;
-  padding-left: 40px;
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
-}
-
-/* La línea del tiempo se llena a medida que se recorre la sección. */
-.rail {
-  position: absolute;
-  left: 7px;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(#1fbf6a, #e0a800, #8a63ff, #2f6bff);
-  transform-origin: top;
-}
-@supports (animation-timeline: view()) {
-  .rail {
-    animation: fill linear both;
-    animation-timeline: view();
-    animation-range: entry 20% cover 60%;
-  }
-}
-@keyframes fill {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
-
-.item { position: relative; display: flex; flex-direction: column; gap: 4px; }
-.node {
-  position: absolute;
-  left: -40px;
-  top: 6px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--tone-fill);
-  box-shadow: 0 0 0 4px var(--surface), 0 2px 5px rgba(20, 24, 30, 0.25);
-}
-.dates { font-size: 14px; font-weight: 600; color: var(--ink-4); font-variant-numeric: tabular-nums; }
-.role {
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
-  line-height: 1.2;
-  color: var(--tone-ink);
-}
-.place { font-weight: 500; color: var(--ink-2); }
-.points { margin-top: 6px; padding-left: 18px; color: var(--ink-3); display: flex; flex-direction: column; gap: 2px; }
-.points li::marker { color: var(--tone-fill); }
-
-.education {
-  margin-top: 48px;
-  padding-top: 28px;
-  border-top: 1px solid var(--rule);
+  gap: 4px;
   color: var(--ink-3);
-  max-width: 70ch;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .rail { animation: none; }
+.points li { position: relative; padding-left: 18px; }
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 8px;
+  height: 1px;
+  background: var(--tint);
+}
+@media (max-width: 640px) {
+  .item { grid-template-columns: 1fr; padding: 22px 0; }
+  .dates { padding-top: 0; }
 }

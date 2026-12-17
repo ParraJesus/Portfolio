@@ -5,24 +5,23 @@ import s from './Experience.module.css'
 
 export function Experience() {
   return (
-    <Section id="experiencia" tone="yellow" title="Experiencia" layout="split">
-      <ol className={s.timeline}>
-        <span className={s.rail} aria-hidden="true" />
+    <Section id="experiencia" title="Experiencia" meta="2025 — hoy" intro={experiencia.formacion} layout="split">
+      <ol className={s.list}>
         {experiencia.items.map((x, i) => (
-          <li key={x.cargo + x.fechas} className={s.item} data-tone={x.tono} data-reveal style={{ '--i': i } as CSSProperties}>
-            <span className={s.node} aria-hidden="true" />
-            <p className={s.dates}>{x.fechas}</p>
-            <h3 className={s.role}>{x.cargo}</h3>
-            <p className={s.place}>{x.lugar}</p>
-            <ul className={s.points}>
-              {x.logros.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
+          <li key={x.cargo + x.fechas} className={s.item} data-reveal style={{ '--i': i } as CSSProperties}>
+            <p className={`mono ${s.dates}`}>{x.fechas}</p>
+            <div className={s.body}>
+              <h3 className={s.role}>{x.cargo}</h3>
+              <p className={s.place}>{x.lugar}</p>
+              <ul className={s.points}>
+                {x.logros.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))}
       </ol>
-      <p className={s.education} data-reveal>{experiencia.formacion}</p>
     </Section>
   )
 }

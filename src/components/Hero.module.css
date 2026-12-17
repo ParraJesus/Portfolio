@@ -1,325 +1,232 @@
 /*
-  Momento protagonista: el nombre sube tallado línea por línea, el arco del retrato se
-  levanta y la foto sale de él; después el flujo de trabajo (requisitos → monitoreo) se
-  traza de izquierda a derecha y un pulso lo recorre en bucle, encendiendo cada etapa.
-  Es la historia del perfil: lleva un proyecto de punta a punta.
+  Momento protagonista: el nombre se enfoca letra por letra sobre un campo de destellos
+  que responde al puntero. Abajo, las seis etapas del trabajo se encienden en orden.
 */
 .hero {
   position: relative;
-  overflow: clip;
-  background: var(--surface);
-  --carve: #0033a0;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: #2f6bff;
-  opacity: 0.07;
-  -webkit-mask: url('/pattern.svg') 0 0 / 240px repeat;
-  mask: url('/pattern.svg') 0 0 / 240px repeat;
-}
-
-.inner {
-  position: relative;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: clamp(40px, 7vh, 88px) var(--gutter) clamp(40px, 6vh, 72px);
-  min-height: calc(100svh - 64px);
+  isolation: isolate;
+  min-height: 100svh;
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  grid-template-rows: 1fr auto;
-  column-gap: clamp(24px, 4vw, 56px);
-  row-gap: clamp(40px, 7vh, 72px);
-  align-items: center;
-}
-
-.copy {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-/* ---------- Nombre ---------- */
-.name {
-  font-size: clamp(3.4rem, 8.4vw, 7.75rem);
-  font-weight: 400;
-  line-height: 0.9;
-  margin-right: clamp(-120px, -6vw, 0px);
-}
-.line {
-  display: block;
+  grid-template-rows: auto 1fr auto;
   overflow: clip;
-  /* Aire arriba para que las tildes de Bebas no se corten. */
-  padding-top: 0.12em;
-  margin-top: -0.12em;
-}
-.lineInner {
-  display: inline-block;
-  animation: lineUp 900ms var(--ease-out) both;
-  animation-delay: calc(var(--i) * 110ms);
 }
 
-/* ---------- Texto ---------- */
-.role {
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
-  line-height: 1.3;
-  max-width: 30ch;
-  letter-spacing: -0.01em;
-  animation: rise 700ms var(--ease-out) 320ms both;
-}
-.summary {
-  font-size: 18px;
-  color: var(--ink-3);
-  max-width: 54ch;
-  animation: rise 700ms var(--ease-out) 400ms both;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 6px;
-  animation: rise 700ms var(--ease-out) 480ms both;
-}
-.btn {
-  background: var(--tone-fill);
-  color: var(--tone-ink);
-  padding: 13px 24px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
-  box-shadow: var(--shadow-raised);
-  transition: box-shadow 150ms ease-out, transform 160ms var(--ease-snap);
-}
-.btn:hover { color: var(--tone-ink); }
-.btn:active { transform: scale(0.97); }
-@media (hover: hover) and (pointer: fine) {
-  .btn:hover { box-shadow: var(--shadow-lifted); }
-}
-
-/* ---------- Retrato ---------- */
-.portrait {
+.top,
+.inner,
+.steps {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 460px;
-  justify-self: end;
-  aspect-ratio: 697 / 760;
-}
-.arch {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  bottom: 0;
-  height: 74%;
-  border-radius: 999px 999px 28px 28px;
-  background: #7cc0ff;
-  box-shadow: 0 3px 6px rgba(20, 24, 30, 0.14), 0 12px 30px rgba(20, 24, 30, 0.2);
-  overflow: hidden;
-  animation: archUp 900ms var(--ease-out) 120ms both;
-}
-.arch::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: #0033a0;
-  opacity: 0.12;
-  -webkit-mask: url('/pattern.svg') 0 0 / 180px repeat;
-  mask: url('/pattern.svg') 0 0 / 180px repeat;
-}
-.photo {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: auto;
-  /* La foto ya viene recortada sobre fondo transparente: la cabeza sale del arco. */
-  animation: photoUp 1000ms var(--ease-out) 260ms both;
-}
-.sun {
-  position: absolute;
-  right: 0;
-  top: 18%;
-  width: clamp(44px, 5vw, 64px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #ffa53d;
-  box-shadow: 0 3px 6px rgba(20, 24, 30, 0.14), 0 8px 18px rgba(20, 24, 30, 0.18);
-  z-index: 2;
-  animation: sunIn 700ms var(--ease-out) 760ms both;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-/* ---------- Flujo de trabajo ---------- */
-.pipeline {
-  grid-column: 1 / -1;
-  position: relative;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  --node: 16px;
-  --draw: 1000ms;
-  --draw-at: 640ms;
-  --loop: 3600ms;
-  --loop-at: 1900ms;
+/* ---------- Fila superior ---------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: 22px;
+  animation: fadeUp 700ms var(--ease-out) 700ms both;
 }
-.track {
-  position: absolute;
-  top: calc(var(--node) / 2 - 1px);
-  left: calc(100% / 12);
-  right: calc(100% / 12);
-  height: 2px;
-  background: var(--rule);
-  border-radius: 2px;
-  container-type: inline-size;
+.signature {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
 }
-.trackFill {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #e0a800, #8a63ff, #2f6bff, #ff8f3a, #ff5a4e, #1fbf6a);
-  transform-origin: left;
-  animation: draw var(--draw) cubic-bezier(0.65, 0, 0.35, 1) var(--draw-at) both;
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  padding-top: 2px;
 }
-.pulse {
-  position: absolute;
-  top: 50%;
-  left: -5px;
-  width: 10px;
-  height: 10px;
-  margin-top: -5px;
+.dot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(20, 24, 30, 0.3);
-  opacity: 0;
-  animation: travel var(--loop) linear var(--loop-at) infinite;
+  background: var(--tint);
 }
 
-.stage {
+/* ---------- Nombre ---------- */
+.inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  /* Cada etapa aparece cuando la línea llega a ella. */
-  --hit: calc(var(--draw-at) + var(--draw) * var(--i) / 5);
+  justify-content: flex-end;
+  gap: clamp(28px, 4vw, 48px);
+  padding-top: 120px;
+  padding-bottom: clamp(36px, 6vh, 64px);
+  pointer-events: none;
 }
-.node {
-  position: relative;
-  width: var(--node);
-  height: var(--node);
-  border-radius: 50%;
-  background: var(--tone-fill);
-  box-shadow: 0 0 0 4px #fff, 0 2px 5px rgba(20, 24, 30, 0.25);
-  animation:
-    nodeIn 420ms var(--ease-out) var(--hit) both,
-    ping var(--loop) linear calc(var(--loop-at) + var(--loop) * 0.7 * var(--i) / 5) infinite;
+.inner a { pointer-events: auto; }
+
+.name {
+  font-size: clamp(3.25rem, 11.2vw, 10.75rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+  margin-left: -0.04em;
 }
-.label {
-  background: var(--tone-fill);
-  color: var(--tone-ink);
-  border-radius: 999px;
-  padding: 9px 18px;
-  font-weight: 600;
-  font-size: 14px;
-  white-space: nowrap;
-  box-shadow: var(--shadow-raised);
-  animation:
-    labelIn 520ms var(--ease-out) calc(var(--hit) + 60ms) both,
-    nudge var(--loop) linear calc(var(--loop-at) + var(--loop) * 0.7 * var(--i) / 5) infinite;
+.line { display: block; padding-bottom: 0.04em; }
+.tinted { color: var(--tint); }
+.char {
+  display: inline-block;
+  animation: focusIn 1100ms var(--ease-out) both;
+  animation-delay: calc(200ms + var(--c) * 32ms);
 }
 
-.pipeline[data-playing='false'] .pulse,
-.pipeline[data-playing='false'] .node,
-.pipeline[data-playing='false'] .label { animation-play-state: paused; }
+/* ---------- Texto lateral ---------- */
+.side {
+  align-self: flex-end;
+  width: min(100%, 460px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeUp 800ms var(--ease-out) 900ms both;
+}
+.role {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.summary { color: var(--ink-3); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 8px;
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px 13px 22px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, transform 160ms var(--ease-snap);
+}
+.primary:hover { background: var(--tint-ink); }
+.primary:active { transform: scale(0.97); }
+.arrow { transition: transform 300ms var(--ease-snap); }
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover .arrow { transform: translateY(3px); }
+}
+.secondary {
+  position: relative;
+  padding: 6px 0;
+  font-weight: 500;
+  text-decoration: none;
+}
+.secondary::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 350ms var(--ease-snap);
+}
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover { color: var(--tint-ink); }
+  .secondary:hover::after { transform: scaleX(0); }
+}
+
+/* ---------- Etapas ---------- */
+.steps {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  padding-bottom: 22px;
+  color: var(--ink-3);
+  --cycle: 9600ms;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background: var(--rule-strong);
+  transform-origin: left;
+  animation: draw 1200ms var(--ease-inout) 1000ms both;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation:
+    fadeUp 600ms var(--ease-out) calc(1100ms + var(--i) * 90ms) both,
+    lit var(--cycle) linear calc(2200ms + var(--i) * var(--cycle) / 6) infinite;
+}
+.steps li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.steps[data-playing='false'] li { animation-play-state: paused; }
 
 /* ---------- Keyframes ---------- */
-@keyframes lineUp {
-  from { transform: translateY(105%); }
-  to { transform: none; }
-}
-@keyframes rise {
-  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+@keyframes focusIn {
+  from { opacity: 0; transform: translateY(0.22em); filter: blur(14px); }
   to { opacity: 1; transform: none; filter: none; }
 }
-@keyframes archUp {
-  from { clip-path: inset(100% 0 0 0 round 999px 999px 28px 28px); }
-  to { clip-path: inset(0 0 0 0 round 999px 999px 28px 28px); }
-}
-@keyframes photoUp {
-  from { opacity: 0; transform: translateY(8%); filter: blur(6px); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
   to { opacity: 1; transform: none; filter: none; }
-}
-@keyframes sunIn {
-  from { opacity: 0; transform: translateY(-10px) scale(0.85); }
-  to { opacity: 1; transform: none; }
 }
 @keyframes draw {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-@keyframes nodeIn {
-  from { opacity: 0; transform: scale(0.5); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes labelIn {
-  from { opacity: 0; transform: translateY(8px) scale(0.96); filter: blur(3px); }
-  to { opacity: 1; transform: none; filter: none; }
-}
-/* El pulso cruza la línea en el 70 % del ciclo y descansa el resto. */
-@keyframes travel {
-  0% { opacity: 0; transform: translateX(0); }
-  4% { opacity: 1; }
-  66% { opacity: 1; }
-  70% { opacity: 0; transform: translateX(100cqw); }
-  100% { opacity: 0; transform: translateX(100cqw); }
-}
-@keyframes ping {
-  0% { scale: 1.45; }
-  10% { scale: 1; }
-  100% { scale: 1; }
-}
-@keyframes nudge {
-  0% { translate: 0 -4px; }
-  12% { translate: 0 0; }
-  100% { translate: 0 0; }
+/* Cada etapa se enciende una sexta parte del ciclo, en orden. */
+@keyframes lit {
+  0% { color: var(--tint); }
+  15% { color: var(--tint); }
+  18% { color: var(--ink-3); }
+  100% { color: var(--ink-3); }
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 999px) {
-  .inner {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    min-height: 0;
-    row-gap: 48px;
+  .side { align-self: stretch; }
+}
+
+@media (max-width: 860px) {
+  /* La píldora pasa a la derecha: la firma queda sola arriba a la izquierda. */
+  .clock { display: none; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    row-gap: 10px;
   }
-  .name { margin-right: 0; font-size: clamp(3.4rem, 13vw, 6.5rem); }
-  .portrait { justify-self: center; max-width: 400px; }
+}
+@media (max-width: 400px) {
+  .steps { grid-template-columns: repeat(2, auto); }
 }
 
-@media (max-width: 719px) {
-  .pipeline { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
-  .track { display: none; }
-  .node { display: none; }
-  .label { padding: 8px 14px; }
-}
-
-@media (max-width: 380px) {
-  .label { font-size: 13px; padding: 8px 11px; }
-}
-
-/* Menos movimiento: sin desplazamientos ni bucle; todo aparece con un fundido breve. */
 @media (prefers-reduced-motion: reduce) {
-  .lineInner, .role, .summary, .actions, .arch, .photo, .sun, .trackFill, .label, .node {
-    animation: fadeIn 300ms linear both !important;
+  .top, .side, .char, .steps li, .steps::before {
+    animation: fade 300ms linear both !important;
   }
-  .pulse { display: none; }
-  .btn:active { transform: none; }
+  .primary:active { transform: none; }
 }
-@keyframes fadeIn {
+@keyframes fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }

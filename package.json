@@ -7,13 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b",
-    "optimize:foto": "node scripts/optimize-photo.mjs"
+    "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.2",
-    "@fontsource/bebas-neue": "^5.3.1",
-    "@fontsource/space-grotesk": "^5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -21,7 +19,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
   }

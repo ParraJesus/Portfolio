@@ -1,20 +1,28 @@
-import { useEffect, useState } from 'react'
-import { persona, secciones, type Tone } from '../content'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { secciones } from '../content'
 import { useActiveSection } from '../hooks'
 import s from './Header.module.css'
 
-const tonos: Record<string, Tone> = {
-  sobre: 'orange',
-  produccion: 'green',
-  habilidades: 'red',
-  proyectos: 'purple',
-  experiencia: 'yellow',
-}
 const ids = secciones.map((x) => x.id)
 
-export function Header({ showName }: { showName: boolean }) {
+/** Barra flotante en forma de píldora; un resalte se desliza hasta la sección activa. */
+export function Header() {
   const active = useActiveSection(ids)
   const [open, setOpen] = useState(false)
+  const listRef = useRef<HTMLUListElement>(null)
+  const [mark, setMark] = useState<{ x: number; w: number } | null>(null)
+
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const measure = () => {
+      const a = active ? list.querySelector<HTMLAnchorElement>(`a[href="#${active}"]`) : null
+      setMark(a ? { x: a.offsetLeft, w: a.offsetWidth } : null)
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [active])
 
   useEffect(() => {
     if (!open) return
@@ -24,45 +32,35 @@ export function Header({ showName }: { showName: boolean }) {
   }, [open])
 
   return (
-    <header className={s.bar}>
-      <div className={s.inner}>
-        <a href="#inicio" className={s.mark} data-show={showName} aria-hidden={!showName} tabIndex={showName ? 0 : -1}>
-          <span className={s.long}>{persona.nombre}</span>
-          <span className={s.short}>Gabriel Parra</span>
-        </a>
-
-        <nav aria-label="Secciones" className={s.nav}>
-          <ul className={s.links} id="menu-secciones" data-open={open}>
-            {secciones.map((x) => (
-              <li key={x.id}>
-                <a
-                  href={`#${x.id}`}
-                  data-tone={tonos[x.id]}
-                  aria-current={active === x.id ? 'true' : undefined}
-                  onClick={() => setOpen(false)}
-                >
-                  {x.nombre}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <span className={s.lang}>
-            <span aria-current="true">ES</span>
-            <span aria-hidden="true"> · </span>
-            <span className={s.soon} title="Versión en inglés en preparación">EN</span>
-          </span>
-          <button
-            type="button"
-            className={s.menu}
-            aria-expanded={open}
-            aria-controls="menu-secciones"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? 'Cerrar' : 'Menú'}
-          </button>
-          <a href="#contacto" className={s.cta}>Hablemos</a>
-        </nav>
-      </div>
+    <header className={s.wrap}>
+      <nav className={s.pill} aria-label="Secciones">
+        <ul ref={listRef} className={s.links} id="menu-secciones" data-open={open}>
+          <li
+            className={s.mark}
+            aria-hidden="true"
+            data-show={mark !== null}
+            style={mark ? ({ '--x': `${mark.x}px`, '--w': `${mark.w}px` } as CSSProperties) : undefined}
+          />
+          {secciones.map((x) => (
+            <li key={x.id}>
+              <a href={`#${x.id}`} aria-current={active === x.id ? 'true' : undefined} onClick={() => setOpen(false)}>
+                {x.nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          className={s.menu}
+          aria-expanded={open}
+          aria-controls="menu-secciones"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span className={s.burger} data-open={open} aria-hidden="true" />
+          {open ? 'Cerrar' : 'Menú'}
+        </button>
+        <a href="#contacto" className={s.cta}>Hablemos</a>
+      </nav>
     </header>
   )
 }

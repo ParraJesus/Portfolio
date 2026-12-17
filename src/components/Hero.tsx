@@ -1,69 +1,77 @@
-import { useRef, type CSSProperties, type RefObject } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { etapas, persona } from '../content'
 import { useInView } from '../hooks'
-import foto480avif from '../assets/foto-480.avif'
-import foto697avif from '../assets/foto-697.avif'
-import foto480webp from '../assets/foto-480.webp'
-import foto697webp from '../assets/foto-697.webp'
+import { Arrow } from './Arrow'
+import { Field } from './Field'
 import s from './Hero.module.css'
 
+function horaPopayan() {
+  return new Intl.DateTimeFormat('es-CO', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Bogota' }).format(new Date())
+}
+
+/** Divide una línea en letras para la entrada escalonada; el lector de pantalla lee el h1 entero. */
+function Letters({ text, from }: { text: string; from: number }) {
+  return (
+    <>
+      {[...text].map((ch, i) => (
+        <span key={i} className={s.char} style={{ '--c': from + i } as CSSProperties}>
+          {ch === ' ' ? '\u00a0' : ch}
+        </span>
+      ))}
+    </>
+  )
+}
+
 export function Hero({ nameRef }: { nameRef: RefObject<HTMLHeadingElement | null> }) {
+  const [hora, setHora] = useState(horaPopayan)
+  useEffect(() => {
+    const id = window.setInterval(() => setHora(horaPopayan()), 15_000)
+    return () => window.clearInterval(id)
+  }, [])
+
+  const [l1, l2] = persona.lineas
   const heroRef = useRef<HTMLElement>(null)
   const playing = useInView(heroRef)
 
   return (
-    <section id="inicio" ref={heroRef} className={s.hero} data-tone="blue" aria-label="Presentación">
+    <section id="inicio" ref={heroRef} className={s.hero} aria-label="Presentación">
+      <Field />
+
+      <div className={s.top}>
+        <a href="#inicio" className={s.signature}>
+          {l1}
+          <br />
+          {l2}
+        </a>
+        <p className={`mono ${s.clock}`}>
+          Popayán, CO <span className={s.dot} aria-hidden="true" /> <time>{hora}</time>
+        </p>
+      </div>
+
       <div className={s.inner}>
-        <div className={s.copy}>
-          <h1 ref={nameRef} className={s.name} aria-label={persona.nombre}>
-            {persona.lineas.map((linea, i) => (
-              <span key={linea} className={s.line} aria-hidden="true">
-                <span className={`carved ${s.lineInner}`} style={{ '--i': i } as CSSProperties}>
-                  {linea}
-                </span>
-              </span>
-            ))}
-          </h1>
+        <h1 ref={nameRef} className={s.name} aria-label={persona.nombre}>
+          <span className={s.line} aria-hidden="true"><Letters text={l1} from={0} /></span>
+          <span className={`${s.line} ${s.tinted}`} aria-hidden="true"><Letters text={l2} from={l1.length} /></span>
+        </h1>
+
+        <div className={s.side}>
           <p className={s.role}>{persona.rol}</p>
           <p className={s.summary}>{persona.resumen}</p>
           <div className={s.actions}>
-            <a href="#proyectos" className={s.btn} data-tone="blue">Ver proyectos</a>
-            <a href="#contacto" className={s.btn} data-tone="orange">Contactarme</a>
+            <a href="#proyectos" className={s.primary}>
+              Ver proyectos
+              <Arrow dir="down" className={s.arrow} />
+            </a>
+            <a href="#contacto" className={s.secondary}>Contactarme</a>
           </div>
         </div>
-
-        <div className={s.portrait}>
-          <div className={s.arch} aria-hidden="true" />
-          <span className={s.sun} aria-hidden="true" />
-          <picture>
-            <source type="image/avif" srcSet={`${foto480avif} 480w, ${foto697avif} 697w`} sizes="(min-width: 1000px) 440px, 80vw" />
-            <img
-              className={s.photo}
-              src={foto697webp}
-              srcSet={`${foto480webp} 480w, ${foto697webp} 697w`}
-              sizes="(min-width: 1000px) 440px, 80vw"
-              width={697}
-              height={708}
-              alt={`Retrato de ${persona.nombre}`}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-        </div>
-
-        <ol className={s.pipeline} data-playing={playing} aria-label="Cómo llevo un proyecto, de principio a fin">
-          <span className={s.track} aria-hidden="true">
-            <span className={s.trackFill} />
-            <span className={s.pulse} />
-          </span>
-          {etapas.map((e, i) => (
-            <li key={e.nombre} className={s.stage} data-tone={e.tono} style={{ '--i': i } as CSSProperties}>
-              <span className={s.node} aria-hidden="true" />
-              <span className={s.label}>{e.nombre}</span>
-            </li>
-          ))}
-        </ol>
       </div>
+
+      <ol className={`mono ${s.steps}`} data-playing={playing} aria-label="Cómo llevo un proyecto, de principio a fin">
+        {etapas.map((e, i) => (
+          <li key={e} style={{ '--i': i } as CSSProperties}>{e}</li>
+        ))}
+      </ol>
     </section>
   )
 }

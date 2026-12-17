@@ -1,45 +1,48 @@
 .footer {
   background: var(--ink);
-  color: #e8e8e4;
-  box-shadow: 0 -8px 28px rgba(20, 24, 30, 0.22);
+  color: #e9e8e3;
 }
 .inner {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 72px var(--gutter) 36px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 48px;
-  justify-content: space-between;
+  padding: 80px var(--gutter) 56px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 40px;
 }
-.id { flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px; }
-.id a { color: #fff; }
-.id a:hover { color: #7cc0ff; }
-.name {
-  font-family: var(--font-display);
-  font-size: 44px;
-  line-height: 1;
-  padding-top: 0.1em;
-  color: #fff;
-}
-.muted { color: #b8bab5; }
-.col { flex: 0 1 200px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
-.colTitle { font-weight: 600; color: #fff; }
+.id { display: flex; flex-direction: column; gap: 12px; }
+.name { font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.05; letter-spacing: -0.045em; font-weight: 500; color: #fff; max-width: 14ch; }
+.muted { color: #a9aaa5; max-width: 36ch; }
+.col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.colTitle { color: #8d8f8a; margin-bottom: 4px; }
 .col a {
-  color: #b8bab5;
+  color: #e9e8e3;
   text-decoration: none;
-  width: fit-content;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: background-size 250ms var(--ease-snap), color 150ms ease-out;
+  overflow-wrap: anywhere;
+  background: linear-gradient(#5fa8ff, #5fa8ff) 0 100% / 0 1px no-repeat;
+  transition: background-size 300ms var(--ease-snap), color 150ms ease-out;
 }
 .col a:hover { color: #fff; background-size: 100% 1px; }
-.legal {
+.bottom {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 20px var(--gutter) 32px;
-  border-top: 1px solid #33363b;
-  font-size: 14px;
-  color: #8e918c;
+  padding: 22px var(--gutter) 30px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #2c2e33;
+  color: #8d8f8a;
+}
+.top { display: inline-flex; align-items: center; gap: 8px; color: #e9e8e3; text-decoration: none; }
+.top:hover { color: #5fa8ff; }
+
+@media (max-width: 900px) {
+  .inner { grid-template-columns: 1fr 1fr; }
+  .id { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .inner { grid-template-columns: 1fr; }
+  .bottom { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   .col a { transition: color 150ms ease-out; }

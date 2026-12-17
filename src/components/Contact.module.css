@@ -1,90 +1,138 @@
+/* El correo, en grande, es la llamada principal. */
+.mail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(20px, 3vw, 36px) 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+}
+.mailText {
+  position: relative;
+  font-size: clamp(1.6rem, 6vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--tint), var(--tint)) 0 100% / 0 2px no-repeat;
+  transition: background-size 500ms var(--ease-snap), color 200ms ease-out;
+  padding-bottom: 0.08em;
+}
+.mailArrow {
+  flex: none;
+  width: clamp(24px, 3.4vw, 48px);
+  height: auto;
+  color: var(--tint);
+  transition: transform 400ms var(--ease-snap);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mail:hover .mailText { color: var(--tint-ink); background-size: 100% 2px; }
+  .mail:hover .mailArrow { transform: translate(4px, -4px); }
+}
+
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
+  grid-template-columns: 4fr 8fr;
+  gap: 48px;
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-bottom: clamp(96px, 12vw, 160px);
 }
-.direct { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-.mail {
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: clamp(1.3rem, 2.6vw, 2.1rem);
-  letter-spacing: -0.02em;
-  color: #0033a0;
-  text-decoration-thickness: 2px;
-  overflow-wrap: anywhere;
-}
-.copy {
-  background: none;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 150ms ease-out, transform 160ms var(--ease-snap);
-}
-.copy:hover { background: #eef5ff; }
-.copy:active { transform: scale(0.97); }
-.social { color: var(--ink-3); }
 
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: clamp(22px, 3vw, 32px);
-  background: var(--surface);
-  border-radius: 18px;
-  box-shadow: 0 2px 4px rgba(20, 24, 30, 0.06), 0 10px 28px rgba(20, 24, 30, 0.11);
-}
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.direct { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: none;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 160ms var(--ease-snap);
 }
+.copy:hover { background: var(--tint-soft); border-color: var(--tint-line); }
+.copy:active { transform: scale(0.97); }
+.copyDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  transition: background-color 200ms ease-out, transform 300ms var(--ease-snap);
+}
+.copyDot[data-on='true'] { background: var(--tint); transform: scale(1.4); }
+
+.channels { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.channels div { display: flex; flex-direction: column; gap: 2px; }
+.channels dt { color: var(--ink-3); }
+.channels dd { margin: 0; }
+.channels a { text-decoration-color: var(--rule-strong); }
+.channels a:hover { color: var(--tint-ink); text-decoration-color: var(--tint); }
+
+/* Formulario de línea: sin cajas, solo la regla inferior. */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px;
+}
+.wide, .submitRow { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 6px; color: var(--ink-3); }
 .field input,
 .field textarea {
-  padding: 12px 14px;
-  border: 1px solid #d4d4cf;
-  border-radius: 10px;
-  background: #fff;
-  font-weight: 400;
-  font-size: 16px;
-  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+  padding: 8px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: transparent;
+  font-size: 18px;
+  color: var(--ink);
+  transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
 }
-.field textarea { resize: vertical; min-height: 120px; }
+.field textarea { resize: vertical; min-height: 110px; }
 .field input:focus-visible,
 .field textarea:focus-visible {
   outline: none;
-  border-color: #2f6bff;
-  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.25);
-  border-radius: 10px;
+  border-radius: 0;
+  border-bottom-color: var(--tint);
+  box-shadow: 0 1px 0 0 var(--tint);
 }
 .field input:user-invalid,
-.field textarea:user-invalid { border-color: #d93a2f; }
+.field textarea:user-invalid { border-bottom-color: #c4321f; }
 
+.submitRow { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.status { font-size: 14px; color: var(--ink-3); min-height: 1.5em; flex: 1 1 240px; }
 .send {
-  background: #ff6b5e;
-  color: #8b0a00;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
   border: 0;
-  padding: 14px;
   border-radius: 999px;
-  font-weight: 600;
-  font-size: 15px;
+  background: var(--tint);
+  color: #fff;
+  font-weight: 500;
   cursor: pointer;
-  box-shadow: var(--shadow-raised);
-  transition: box-shadow 150ms ease-out, transform 160ms var(--ease-snap);
+  transition: background-color 150ms ease-out, transform 160ms var(--ease-snap);
 }
+.send:hover { background: var(--tint-ink); }
 .send:active { transform: scale(0.97); }
+.sendArrow { transition: transform 300ms var(--ease-snap); }
 @media (hover: hover) and (pointer: fine) {
-  .send:hover { box-shadow: var(--shadow-lifted); }
+  .send:hover .sendArrow { transform: translate(2px, -2px); }
 }
-.status { min-height: 1.6em; font-size: 14px; color: var(--ink-3); }
 
-@media (min-width: 860px) {
-  .grid { grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .form { grid-template-columns: 1fr; }
+  .send { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .mailText, .mailArrow, .copy, .copyDot, .send, .sendArrow { transition-property: color, background-color, border-color, background-size; }
   .copy:active, .send:active { transform: none; }
+  .mail:hover .mailArrow, .send:hover .sendArrow { transform: none; }
 }
