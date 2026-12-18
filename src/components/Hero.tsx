@@ -61,7 +61,6 @@ export function Hero({ nameRef }: { nameRef: RefObject<HTMLHeadingElement | null
               <span>{t.verResultados}</span>
               <Arrow dir="down" className={s.arrow} />
             </a>
-            <a href="#contacto" className={s.secondary}>{t.ui.cta}</a>
           </div>
         </div>
       </div>

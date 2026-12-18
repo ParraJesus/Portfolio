@@ -8,7 +8,7 @@ import { Production } from './components/Production'
 import { Skills } from './components/Skills'
 import { Projects } from './components/Projects'
 import { Experience } from './components/Experience'
-import { Contact } from './components/Contact'
+import { Closing } from './components/Closing'
 import { Footer } from './components/Footer'
 import { useRevealOnScroll } from './hooks'
 import { useLang } from './i18n'
@@ -31,7 +31,7 @@ export default function App() {
         <Projects />
         <Experience />
         <Certifications />
-        <Contact />
+        <Closing />
       </main>
       <Footer />
     </>

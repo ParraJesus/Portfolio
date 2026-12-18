@@ -74,7 +74,7 @@ export function Header() {
           <span data-on={lang === 'en'}>EN</span>
           <span data-on={lang === 'es'}>ES</span>
         </button>
-        <a href="#contacto" className={s.cta}>{t.ui.cta}</a>
+        <a href="#proyectos" className={s.cta}>{t.ui.cta}</a>
       </nav>
     </header>
   )

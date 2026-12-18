@@ -8,20 +8,7 @@ export const persona = {
   nombre: 'Gabriel Parra Dugarte',
   nombreCorto: 'Gabriel Parra',
   lineas: ['Gabriel', 'Parra Dugarte'],
-  correo: 'jesusparrad712@gmail.com',
-  telefono: { visible: '+57 317 561 8190', href: 'tel:+573175618190' },
-  linkedin: 'https://www.linkedin.com/in/gabriel-parra-dugarte/',
-  github: 'https://github.com/ParraJesus',
 }
-
-export const enlacesExternos = [
-  { nombre: 'LinkedIn', url: 'https://www.linkedin.com/in/gabriel-parra-dugarte/' },
-  { nombre: 'GitHub', url: 'https://github.com/ParraJesus' },
-  { nombre: 'ArtStation', url: 'https://www.artstation.com/jesusparra' },
-  { nombre: 'itch.io', url: 'https://lonelylighthouse.itch.io/' },
-  { nombre: 'CGTrader', url: 'https://www.cgtrader.com/gabrielparra' },
-  { nombre: 'MENTA', url: 'https://app.ourmenta.com/' },
-]
 
 type Item = { nombre: string; detalle: string }
 type Cert = { nombre: string; emisor: string; anio: string }
@@ -38,7 +25,7 @@ const es = {
     nav: 'Secciones',
     menu: 'Menú',
     close: 'Cerrar',
-    cta: 'Hablemos',
+    cta: 'Ver proyectos',
     newTab: '(abre en otra pestaña)',
     langLabel: 'Idioma',
     backTop: 'Volver arriba',
@@ -185,21 +172,9 @@ const es = {
     ] as { area: string; icono: Icono; items: Cert[] }[],
   },
 
-  contacto: {
-    titulo: 'Hablemos',
-    intro: '¿Un sistema por construir, datos por integrar o un proceso por automatizar? Escríbeme.',
-    copiar: 'Copiar correo',
-    copiado: 'Correo copiado',
-    telefono: 'Teléfono',
-    nombre: 'Nombre',
-    correo: 'Correo',
-    mensaje: 'Mensaje',
-    enviar: 'Enviar mensaje',
-    abriendo: 'Preparando…',
-    listo: 'Abierto en tu correo',
-    error: 'Completa nombre, un correo válido y el mensaje.',
-    fallback: (c: string) => `Si no se abrió tu correo, escríbeme a ${c}.`,
-    asunto: (n: string) => `Contacto desde el portafolio: ${n}`,
+  cierre: {
+    titulo: 'Disponible para nuevos proyectos',
+    intro: '¿Un sistema por construir, datos por integrar o un proceso por automatizar? Puedo ayudarte.',
   },
   footer: { sector: 'Sector financiero' },
 }
@@ -217,7 +192,7 @@ const en: Content = {
     nav: 'Sections',
     menu: 'Menu',
     close: 'Close',
-    cta: "Let's talk",
+    cta: 'See projects',
     newTab: '(opens in a new tab)',
     langLabel: 'Language',
     backTop: 'Back to top',
@@ -363,21 +338,9 @@ const en: Content = {
     ],
   },
 
-  contacto: {
-    titulo: "Let's talk",
-    intro: 'A system to build, data to integrate or a process to automate? Write to me.',
-    copiar: 'Copy email',
-    copiado: 'Email copied',
-    telefono: 'Phone',
-    nombre: 'Name',
-    correo: 'Email',
-    mensaje: 'Message',
-    enviar: 'Send message',
-    abriendo: 'Preparing…',
-    listo: 'Opened in your email',
-    error: 'Fill in your name, a valid email and the message.',
-    fallback: (c: string) => `If your email app didn’t open, write to me at ${c}.`,
-    asunto: (n: string) => `Portfolio contact: ${n}`,
+  cierre: {
+    titulo: 'Available for new projects',
+    intro: 'A system to build, data to integrate or a process to automate? I can help.',
   },
   footer: { sector: 'Financial services' },
 }
