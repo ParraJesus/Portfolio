@@ -79,7 +79,7 @@ const es = {
   sobreMi: [
     ['Diseño y construyo software para el sector financiero que ', false],
     ['reemplaza procesos manuales y conecta sistemas aislados', true],
-    ['. Parto de entender cómo opera el negocio, para que la solución resuelva el problema real y no solo el requerimiento. Integro la IA en mi flujo de trabajo con criterio de ingeniería: agentes, asistentes y automatizaciones que aceleran el desarrollo sin sacrificar calidad ni seguridad. Cada solución llega a producción con despliegue automatizado, monitoreo y alertas, lista para crecer sin rehacerse.', false],
+    ['. Parto de entender cómo opera el negocio, para que la solución resuelva el problema real y no solo el requerimiento. Con IA integrada en mi flujo de trabajo, cada solución llega a producción con despliegue automatizado, monitoreo y alertas, lista para crecer sin rehacerse.', false],
   ] as [string, boolean][],
 
   torre: {
@@ -257,7 +257,7 @@ const en: Content = {
   sobreMi: [
     ['I design and build software for financial services that ', false],
     ['replaces manual processes and connects isolated systems', true],
-    ['. I start from how the business actually operates, so the solution solves the real problem, not just the stated requirement. I bring AI into my workflow with an engineer’s discipline: agents, assistants and automations that speed up delivery without compromising quality or security. Every solution reaches production with automated deployment, monitoring and alerts, ready to grow without a rebuild.', false],
+    ['. I start from how the business actually operates, so the solution solves the real problem, not just the stated requirement. With AI built into my workflow, every solution reaches production with automated deployment, monitoring and alerts, ready to grow without a rebuild.', false],
   ],
 
   torre: {
