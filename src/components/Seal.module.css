@@ -1,7 +1,7 @@
 .seal { width: 84px; height: 84px; flex: none; overflow: visible; }
 .edge { fill: var(--tint-soft); stroke: var(--tint); stroke-width: 0.9; stroke-linejoin: round; }
 .ring { fill: none; stroke: var(--tint); stroke-width: 0.7; }
-.inner { fill: #fff; stroke: var(--tint); stroke-width: 0.9; }
+.inner { fill: #fff; stroke: var(--tint); stroke-width: 0.9; transition: transform 500ms var(--ease-snap); }
 .text {
   fill: var(--tint-ink);
   font-family: var(--font-mono);
@@ -14,16 +14,75 @@
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
 }
-.spin { transform-box: view-box; transform-origin: 0 0; transition: transform 900ms var(--ease-out); }
+/* Todas las piezas giran o escalan sobre su propio centro. */
+.icon g, .icon path { transform-box: fill-box; transform-origin: center; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :global(.seal-host):hover .spin { transform: rotate(24deg); }
-  :global(.seal-host):hover .icon { animation: draw 900ms var(--ease-out); }
+.spin { transform-box: view-box; transform-origin: 0 0; transition: transform 1100ms var(--ease-out); }
+
+/* ---------- Al reproducirse (entrada en pantalla, hover o toque) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .seal[data-play='true'] .spin { transform: rotate(24deg); }
+  .seal[data-play='true'] .inner { animation: breathe 700ms var(--ease-snap); transform-origin: center; transform-box: fill-box; }
+
+  /* Ciclo: da una vuelta completa mientras su arco se vuelve a trazar. */
+  .seal[data-play='true'] .cycle { animation: turn 1200ms var(--ease-inout); }
+  .seal[data-play='true'] .cycle .draw { animation: draw 1100ms var(--ease-out); }
+
+  /* Nube: flota y la flecha sube los datos. */
+  .seal[data-play='true'] .cloud { animation: float 1500ms var(--ease-inout); }
+  .seal[data-play='true'] .up { animation: rise 1100ms var(--ease-out) 150ms; }
+
+  /* Barras: crecen desde la base, una tras otra. */
+  .icon .bar { transform-origin: center bottom; }
+  .seal[data-play='true'] .bar { animation: grow 700ms var(--ease-snap) calc(var(--d) * 110ms) both; }
+
+  /* Código: los corchetes se separan y la barra parpadea como un cursor. */
+  .seal[data-play='true'] .left { animation: apart 900ms var(--ease-inout); --dx: -2.5px; }
+  .seal[data-play='true'] .right { animation: apart 900ms var(--ease-inout); --dx: 2.5px; }
+  .seal[data-play='true'] .slash { animation: blink 1100ms steps(1, end); }
+
+  /* Red: se trazan los enlaces y cada nodo late. */
+  .seal[data-play='true'] .links { animation: draw 900ms var(--ease-out); }
+  .seal[data-play='true'] .node { animation: beat 600ms var(--ease-snap) calc(300ms + var(--d) * 160ms) both; }
+
+  /* Brújula: la aguja oscila hasta asentarse. */
+  .seal[data-play='true'] .needle { animation: swing 1500ms var(--ease-out); transform-origin: 50% 75%; }
 }
-@keyframes draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes breathe { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes turn { from { transform: rotate(-360deg); } to { transform: rotate(0deg); } }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-2.5px); }
+  70% { transform: translateY(1px); }
+}
+@keyframes rise {
+  0% { transform: translateY(4px); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes apart {
+  0%, 100% { transform: translateX(0); }
+  45% { transform: translateX(var(--dx)); }
+}
+@keyframes blink {
+  0%, 30%, 60%, 100% { opacity: 1; }
+  15%, 45%, 75% { opacity: 0; }
+}
+@keyframes beat {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+@keyframes swing {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(40deg); }
+  45% { transform: rotate(-26deg); }
+  68% { transform: rotate(12deg); }
+  85% { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
 }

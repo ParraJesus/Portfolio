@@ -1,0 +1,177 @@
+.wrap { padding-bottom: 18px; }
+
+/* Descripción de la etapa encendida, en una sola línea sobre la cadena. */
+.caption {
+  min-height: 1.6em;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.captionText {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 100%;
+  animation: capIn 420ms var(--ease-out) both;
+}
+.captionText > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.num { color: var(--tint); font-size: 12px; }
+.capName { color: var(--ink); font-weight: 500; }
+.capSep { color: var(--ink-3); }
+
+/* La fila se desplaza en horizontal cuando no cabe (teléfono). */
+.scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  margin: 0 -6px;
+  padding: 6px 6px 4px;
+}
+.scroller::-webkit-scrollbar { display: none; }
+
+.rail {
+  position: relative;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: max-content;
+  color: var(--ink-3);
+}
+.rail li { animation: fadeUp 600ms var(--ease-out) calc(1100ms + var(--i) * 90ms) both; }
+
+/* La línea que une los nodos pasa por su centro. */
+.line,
+.fill,
+.pulse {
+  position: absolute;
+  top: 5px;
+  height: 1px;
+  pointer-events: none;
+}
+.line {
+  left: 0;
+  right: 0;
+  background: var(--rule-strong);
+  transform-origin: left;
+  animation: draw 1200ms var(--ease-inout) 1000ms both;
+}
+/* Tramo ya recorrido por la energía. */
+.fill {
+  left: var(--x0);
+  width: calc(var(--x) - var(--x0));
+  background: var(--tint-line);
+  transition: width 900ms var(--ease-inout);
+}
+/* El pulso: una estela que acaba en un punto brillante justo sobre el nodo activo. */
+.pulse {
+  left: 0;
+  top: 4px;
+  width: 96px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--tint));
+  transform: translateX(calc(var(--x) - 96px));
+  transition: transform 900ms var(--ease-inout), opacity 300ms ease-out;
+}
+.pulse::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: -2.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 0 4px rgba(17, 112, 207, 0.15), 0 0 14px 2px rgba(17, 112, 207, 0.45);
+}
+.rail[data-has='false'] .pulse,
+.rail[data-has='false'] .fill { opacity: 0; }
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color 300ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.step:focus-visible { outline: 2px solid var(--tint); outline-offset: 6px; border-radius: 4px; }
+.node {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: border-color 300ms ease-out, background-color 300ms ease-out, box-shadow 400ms var(--ease-out);
+}
+.step[data-past='true'] .node { border-color: var(--tint); }
+.step[data-lit='true'] { color: var(--tint-ink); }
+.step[data-lit='true'] .node {
+  border-color: var(--tint);
+  background: var(--tint);
+  box-shadow: 0 0 0 5px var(--tint-soft);
+  animation: pop 500ms var(--ease-snap);
+}
+.step[aria-pressed='true'] > span:last-child { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) {
+  .step:hover { color: var(--ink); }
+  .step:hover .node { border-color: var(--tint); }
+}
+
+@keyframes capIn {
+  from { opacity: 0; transform: translateY(6px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 860px) {
+  .rail { gap: 30px; justify-content: flex-start; }
+  .scroller {
+    mask: linear-gradient(90deg, #000 85%, transparent);
+    scroll-snap-type: x proximity;
+  }
+  .rail li { scroll-snap-align: start; }
+  .caption { white-space: normal; min-height: 3.2em; }
+  .captionText { display: inline; }
+  .captionText > span { margin-right: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail li, .line, .captionText { animation: none; }
+  .pulse { display: none; }
+  .fill, .node, .step { transition: none; }
+  .fill { animation: none; }
+  .step[data-lit='true'] .node { animation: none; }
+}
+
+/* Al empezar una vuelta, la estela y el tramo aparecen en el primer nodo. */
+.pulse, .fill { animation: lapIn 500ms ease-out both; }
+@keyframes lapIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

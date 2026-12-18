@@ -8,6 +8,7 @@
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
   overflow: clip;
 }
 
@@ -142,45 +143,6 @@
   .secondary:hover::after { transform: scaleX(0); }
 }
 
-/* ---------- Etapas ---------- */
-.steps {
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 18px;
-  padding-bottom: 22px;
-  color: var(--ink-3);
-  --cycle: 9600ms;
-}
-.steps::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: var(--gutter);
-  right: var(--gutter);
-  height: 1px;
-  background: var(--rule-strong);
-  transform-origin: left;
-  animation: draw 1200ms var(--ease-inout) 1000ms both;
-}
-.steps li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  animation:
-    fadeUp 600ms var(--ease-out) calc(1100ms + var(--i) * 90ms) both,
-    lit var(--cycle) linear calc(2200ms + var(--i) * var(--cycle) / 6) infinite;
-}
-.steps li::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-.steps[data-playing='false'] li { animation-play-state: paused; }
-
 /* ---------- Keyframes ---------- */
 @keyframes focusIn {
   from { opacity: 0; transform: translateY(0.22em); filter: blur(14px); }
@@ -194,13 +156,6 @@
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-/* Cada etapa se enciende una sexta parte del ciclo, en orden. */
-@keyframes lit {
-  0% { color: var(--tint); }
-  15% { color: var(--tint); }
-  18% { color: var(--ink-3); }
-  100% { color: var(--ink-3); }
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 999px) {
@@ -212,19 +167,9 @@
   .clock { display: none; }
 }
 
-@media (max-width: 860px) {
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    row-gap: 10px;
-  }
-}
-@media (max-width: 400px) {
-  .steps { grid-template-columns: repeat(2, auto); }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .top, .side, .char, .steps li, .steps::before {
+  .top, .side, .char {
     animation: fade 300ms linear both !important;
   }
   .primary:active { transform: none; }

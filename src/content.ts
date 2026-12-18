@@ -56,6 +56,14 @@ const es = {
   verResultados: 'Ver resultados',
   etapasLabel: 'Cómo llevo un proyecto, de principio a fin',
   etapas: ['Requisitos', 'Diseño', 'Desarrollo', 'Pruebas', 'Despliegue', 'Monitoreo'],
+  etapasDetalle: [
+    'Del problema de negocio a un alcance claro.',
+    'Arquitectura y flujos definidos antes de escribir código.',
+    'Código tipado, legible y fácil de mantener.',
+    'Pruebas automáticas que protegen cada cambio.',
+    'Publicación automatizada, sin pasos manuales.',
+    'Métricas y alertas para actuar antes que el usuario lo note.',
+  ],
 
   secciones: [
     { id: 'sobre', nombre: 'Sobre mí' },
@@ -71,7 +79,7 @@ const es = {
   sobreMi: [
     ['Diseño y construyo software para el sector financiero que ', false],
     ['reemplaza procesos manuales y conecta sistemas aislados', true],
-    ['. Parto de entender cómo opera el negocio, para que la solución resuelva el problema real y no solo el requerimiento. Cada solución llega a producción con despliegue automatizado, monitoreo y alertas, lista para crecer sin rehacerse.', false],
+    ['. Parto de entender cómo opera el negocio, para que la solución resuelva el problema real y no solo el requerimiento. Integro la IA en mi flujo de trabajo con criterio de ingeniería: agentes, asistentes y automatizaciones que aceleran el desarrollo sin sacrificar calidad ni seguridad. Cada solución llega a producción con despliegue automatizado, monitoreo y alertas, lista para crecer sin rehacerse.', false],
   ] as [string, boolean][],
 
   torre: {
@@ -187,7 +195,8 @@ const es = {
     correo: 'Correo',
     mensaje: 'Mensaje',
     enviar: 'Enviar mensaje',
-    abriendo: 'Abriendo tu correo…',
+    abriendo: 'Preparando…',
+    listo: 'Abierto en tu correo',
     error: 'Completa nombre, un correo válido y el mensaje.',
     fallback: (c: string) => `Si no se abrió tu correo, escríbeme a ${c}.`,
     asunto: (n: string) => `Contacto desde el portafolio: ${n}`,
@@ -226,6 +235,14 @@ const en: Content = {
   verResultados: 'See results',
   etapasLabel: 'How I take a project from start to finish',
   etapas: ['Requirements', 'Design', 'Build', 'Testing', 'Deployment', 'Monitoring'],
+  etapasDetalle: [
+    'From a business problem to a clear scope.',
+    'Architecture and flows settled before writing code.',
+    'Typed, readable code that is easy to maintain.',
+    'Automated tests that guard every change.',
+    'Automated releases, no manual steps.',
+    'Metrics and alerts to act before users notice.',
+  ],
 
   secciones: [
     { id: 'sobre', nombre: 'About' },
@@ -240,7 +257,7 @@ const en: Content = {
   sobreMi: [
     ['I design and build software for financial services that ', false],
     ['replaces manual processes and connects isolated systems', true],
-    ['. I start from how the business actually operates, so the solution solves the real problem, not just the stated requirement. Every solution reaches production with automated deployment, monitoring and alerts, ready to grow without a rebuild.', false],
+    ['. I start from how the business actually operates, so the solution solves the real problem, not just the stated requirement. I bring AI into my workflow with an engineer’s discipline: agents, assistants and automations that speed up delivery without compromising quality or security. Every solution reaches production with automated deployment, monitoring and alerts, ready to grow without a rebuild.', false],
   ],
 
   torre: {
@@ -356,7 +373,8 @@ const en: Content = {
     correo: 'Email',
     mensaje: 'Message',
     enviar: 'Send message',
-    abriendo: 'Opening your email…',
+    abriendo: 'Preparing…',
+    listo: 'Opened in your email',
     error: 'Fill in your name, a valid email and the message.',
     fallback: (c: string) => `If your email app didn’t open, write to me at ${c}.`,
     asunto: (n: string) => `Portfolio contact: ${n}`,

@@ -4,6 +4,7 @@ import { useInView } from '../hooks'
 import { useLang } from '../i18n'
 import { Arrow } from './Arrow'
 import { Field } from './Field'
+import { Steps } from './Steps'
 import s from './Hero.module.css'
 
 function horaBogota() {
@@ -65,11 +66,9 @@ export function Hero({ nameRef }: { nameRef: RefObject<HTMLHeadingElement | null
         </div>
       </div>
 
-      <ol className={`mono ${s.steps}`} data-playing={playing} aria-label={t.etapasLabel}>
-        {t.etapas.map((e, i) => (
-          <li key={i} style={{ '--i': i } as CSSProperties}>{e}</li>
-        ))}
-      </ol>
+      <div className={s.steps}>
+        <Steps playing={playing} />
+      </div>
     </section>
   )
 }

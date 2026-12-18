@@ -1,4 +1,16 @@
-/* El correo, en grande, es la llamada principal. */
+/* Escenario con el patrón de destellos del hero, fijo y desvanecido: no cuesta nada en reposo. */
+.stage { position: relative; isolation: isolate; }
+.pattern {
+  position: absolute;
+  z-index: -1;
+  inset: -80px calc(var(--gutter) * -1) 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M31 28h4M25 28h-4M28 31v4M28 25v-4M30.12 30.12l2.83 2.83M25.88 30.12l-2.83 2.83M25.88 25.88l-2.83-2.83M30.12 25.88l2.83-2.83' stroke='rgba(17,112,207,0.28)' stroke-width='1.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  mask: radial-gradient(50% 45% at 82% 38%, #000 10%, transparent 100%);
+}
+
+/* ---------- Correo grande ---------- */
 .mail {
   display: flex;
   align-items: center;
@@ -11,17 +23,38 @@
 }
 .mailText {
   position: relative;
-  font-size: clamp(1.6rem, 6vw, 5.25rem);
+  font-size: clamp(1.3rem, 6vw, 5.25rem);
   line-height: 1;
   letter-spacing: -0.05em;
   font-weight: 500;
-  overflow-wrap: anywhere;
   background: linear-gradient(var(--tint), var(--tint)) 0 100% / 0 2px no-repeat;
-  transition: background-size 500ms var(--ease-snap), color 200ms ease-out;
-  padding-bottom: 0.08em;
+  transition: background-size 600ms var(--ease-snap), color 200ms ease-out;
+  padding-bottom: 0.12em;
+}
+.chunk { display: inline-block; white-space: nowrap; }
+/* Cada letra sube desde una ranura, en cascada, cuando el correo entra en pantalla. */
+.ch {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.ch > span {
+  display: inline-block;
+  transition: transform 900ms var(--ease-out);
+  transition-delay: calc(150ms + var(--c) * 22ms);
+}
+:global(.js) .ch > span { transform: translateY(110%); }
+:global(.js) .mail:global(.is-in) .ch > span { transform: none; }
+
+.mailArrowWrap {
+  flex: none;
+  display: inline-flex;
+  transform: translate(var(--mx, 0px), var(--my, 0px));
+  transition: transform 500ms var(--ease-out);
 }
 .mailArrow {
-  flex: none;
   width: clamp(24px, 3.4vw, 48px);
   height: auto;
   color: var(--tint);
@@ -29,9 +62,12 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .mail:hover .mailText { color: var(--tint-ink); background-size: 100% 2px; }
-  .mail:hover .mailArrow { transform: translate(4px, -4px); }
+  .mail:hover .mailArrow { transform: rotate(45deg); }
+  /* Una ola corre por las letras. */
+  .mail:global(.is-in):hover .ch > span { animation: wave 650ms var(--ease-out) calc(var(--c) * 18ms); }
 }
 
+/* ---------- Columna directa ---------- */
 .grid {
   display: grid;
   grid-template-columns: 4fr 8fr;
@@ -42,46 +78,85 @@
 
 .direct { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
 .copy {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
   border: 1px solid var(--rule-strong);
   border-radius: 999px;
-  background: none;
+  background: rgba(255, 255, 255, 0.6);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 160ms var(--ease-snap);
+  transition: background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out, transform 160ms var(--ease-snap);
 }
 .copy:hover { background: var(--tint-soft); border-color: var(--tint-line); }
 .copy:active { transform: scale(0.97); }
-.copyDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ink-3);
-  transition: background-color 200ms ease-out, transform 300ms var(--ease-snap);
+.copy[data-on='true'] { border-color: var(--tint); color: var(--tint-ink); background: var(--tint-soft); }
+/* Un anillo se expande una vez al copiar. */
+.copy::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--tint);
+  opacity: 0;
+  pointer-events: none;
 }
-.copyDot[data-on='true'] { background: var(--tint); transform: scale(1.4); }
+.copy[data-on='true']::after { animation: ring 700ms var(--ease-out); }
+
+.copyIcon { flex: none; color: currentColor; }
+.copyIcon * { stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.sheets { transform-origin: 8px 8px; transition: transform 300ms var(--ease-snap), opacity 200ms ease-out; }
+.tick { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; color: var(--tint); }
+.copyIcon[data-done='true'] .sheets { transform: scale(0.6); opacity: 0; }
+.copyIcon[data-done='true'] .tick { opacity: 1; stroke: var(--tint); animation: drawTick 450ms var(--ease-out) 80ms both; }
+
+/* El texto del botón cambia rodando hacia arriba. */
+.roll { display: inline-flex; overflow: hidden; }
+.rollText { display: inline-block; animation: rollIn 380ms var(--ease-snap); }
 
 .channels { margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .channels div { display: flex; flex-direction: column; gap: 2px; }
 .channels dt { color: var(--ink-3); }
 .channels dd { margin: 0; }
-.channels a { text-decoration-color: var(--rule-strong); }
-.channels a:hover { color: var(--tint-ink); text-decoration-color: var(--tint); }
+.channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: color 200ms ease-out, background-size 400ms var(--ease-snap);
+}
+.channelArrow { color: var(--tint); opacity: 0; transform: translate(-4px, 4px); transition: opacity 200ms ease-out, transform 300ms var(--ease-snap); }
+@media (hover: hover) and (pointer: fine) {
+  .channel:hover {
+    color: var(--tint-ink);
+    background-image: linear-gradient(var(--tint), var(--tint));
+  }
+  .channel:hover .channelArrow { opacity: 1; transform: none; }
+}
+.channel:focus-visible .channelArrow { opacity: 1; transform: none; }
 
-/* Formulario de línea: sin cajas, solo la regla inferior. */
+/* ---------- Formulario con etiquetas flotantes ---------- */
 .form {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px 32px;
 }
 .wide, .submitRow { grid-column: 1 / -1; }
-.field { display: flex; flex-direction: column; gap: 6px; color: var(--ink-3); }
+.field {
+  position: relative;
+  display: block;
+  padding-top: 22px;
+  color: var(--ink-3);
+}
 .field input,
 .field textarea {
+  display: block;
+  width: 100%;
   padding: 8px 0 12px;
   border: 0;
   border-bottom: 1px solid var(--rule-strong);
@@ -89,25 +164,54 @@
   background: transparent;
   font-size: 18px;
   color: var(--ink);
-  transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+  transition: border-color 200ms ease-out;
 }
 .field textarea { resize: vertical; min-height: 110px; }
 .field input:focus-visible,
-.field textarea:focus-visible {
-  outline: none;
-  border-radius: 0;
-  border-bottom-color: var(--tint);
-  box-shadow: 0 1px 0 0 var(--tint);
+.field textarea:focus-visible { outline: none; border-radius: 0; }
+/* Subrayado que se traza desde la izquierda al enfocar. */
+.field::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--tint);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--ease-out);
+  pointer-events: none;
 }
+.field:focus-within::after { transform: scaleX(1); }
 .field input:user-invalid,
 .field textarea:user-invalid { border-bottom-color: #c4321f; }
 
+/* Arriba (pequeña) por defecto; dentro del campo, más grande, mientras esté vacío y sin foco. */
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: left top;
+  pointer-events: none;
+  transition: transform 350ms var(--ease-snap), color 200ms ease-out;
+}
+.field input:placeholder-shown:not(:focus) ~ .label,
+.field textarea:placeholder-shown:not(:focus) ~ .label {
+  transform: translateY(33px) scale(1.3);
+}
+.field:focus-within .label { color: var(--tint-ink); }
+
 .submitRow { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .status { font-size: 14px; color: var(--ink-3); min-height: 1.5em; flex: 1 1 240px; }
+.statusText { display: inline-block; animation: rollIn 400ms var(--ease-out); }
+
 .send {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-width: 188px;
+  justify-content: center;
   padding: 14px 22px;
   border: 0;
   border-radius: 999px;
@@ -115,24 +219,69 @@
   color: #fff;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 150ms ease-out, transform 160ms var(--ease-snap);
+  transition: background-color 200ms ease-out, transform 160ms var(--ease-snap);
 }
 .send:hover { background: var(--tint-hover); }
 .send:active { transform: scale(0.97); }
+.send[data-state='enviando'] { background: var(--tint-hover); cursor: progress; }
+.send[data-state='listo'] { background: var(--tint-ink); }
+.sendIcon { display: inline-flex; width: 14px; height: 14px; align-items: center; justify-content: center; }
 .sendArrow { transition: transform 300ms var(--ease-snap); }
 @media (hover: hover) and (pointer: fine) {
   .send:hover .sendArrow { transform: translate(2px, -2px); }
 }
+.sendText { display: inline-block; animation: rollIn 320ms var(--ease-snap); }
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: spin 700ms linear infinite;
+}
+.sendTick {
+  stroke: #fff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: drawTick 450ms var(--ease-out) both;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes wave {
+  0% { transform: none; }
+  40% { transform: translateY(-0.09em); }
+  100% { transform: none; }
+}
+@keyframes ring {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.18, 1.5); }
+}
+@keyframes drawTick {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes rollIn {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 860px) {
   .grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .form { grid-template-columns: 1fr; }
-  .send { width: 100%; justify-content: center; }
+  .send { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mailText, .mailArrow, .copy, .copyDot, .send, .sendArrow { transition-property: color, background-color, border-color, background-size; }
+  :global(.js) .ch > span { transform: none; transition: none; }
+  .mail .ch > span { animation: none !important; }
+  .mailArrowWrap { transform: none; }
+  .mailArrow, .copy, .send, .sendArrow, .sheets, .label, .field::after, .channel, .channelArrow { transition-property: color, background-color, border-color, opacity; }
   .copy:active, .send:active { transform: none; }
   .mail:hover .mailArrow, .send:hover .sendArrow { transform: none; }
+  .rollText, .sendText, .statusText, .copy[data-on='true']::after { animation: none; }
+  .spinner { animation-duration: 1600ms; }
 }

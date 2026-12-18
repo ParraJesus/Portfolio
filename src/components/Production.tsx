@@ -23,7 +23,7 @@ export function Production() {
             </>
           )
           return (
-            <li key={x.nombre} className={s.item} data-reveal style={{ '--i': i } as CSSProperties}>
+            <li key={i} className={s.item} data-reveal style={{ '--i': i } as CSSProperties}>
               {x.url ? (
                 <a className={s.row} href={x.url} target="_blank" rel="noopener">
                   {body}
