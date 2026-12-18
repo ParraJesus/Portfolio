@@ -1,0 +1,44 @@
+# Gabriel Parra Dugarte
+
+> Full stack software engineer for financial services, based in Bogotá, Colombia. He builds software that replaces manual processes and connects systems: secure integrations, automated reporting and production applications, with automated deployment, monitoring and alerts. English C1.
+
+Portfolio: https://gabrielparra.byaquilab.com/
+
+## What he brings
+- Clear requirements: turns what the business asks for into something the team can build.
+- Architecture that grows without being rebuilt.
+- Backend APIs and services in Java (Spring Boot), C# (ASP.NET Core) and Python (FastAPI).
+- Frontend in React and Angular.
+- Integrations and data: credit bureaus, regulatory files, ETL.
+- Testing, CI/CD with Docker and GitHub Actions, monitoring and alerts.
+- Automation: reports that go from a week to minutes, RPA with Automation Anywhere.
+- AI engineering: agents, assistants wired to real data (MCP) and tools that speed up the team.
+
+## Projects
+- Regulatory reporting (financial services): from a week of manual work to minutes, with XML, Excel and flat files ready for the regulator. Python, SQL, PL/SQL, XML.
+- Lending core (financial services): mortgage, leasing and consumer loans in one system, refactored toward an API Gateway. C#, ASP.NET Core, Entity Framework, SQL Server, PostgreSQL.
+- Credit bureau integrations (financial services): automated queries and validations with digital signatures and OTP. Java, Spring Boot, SOAP, XML, JUnit, Mockito.
+- Dashboards and reports for a trust company. ASP.NET, Angular, Python, SQL.
+- AI agents inside a banking core and an MCP chatbot that answers with system data.
+- Local government services exposed as APIs. Java, Spring Boot, Python, OpenAPI.
+- Faculty points system, Universidad del Cauca. Java, Spring Boot, Angular, PostgreSQL, Docker, GitHub Actions.
+- Document management, Universidad del Cauca. Spring Boot, React, MongoDB, MySQL, Elasticsearch, RabbitMQ.
+- MENTA: anonymous student mental-health monitoring, 50+ users in its first month. React, TypeScript, Vite, FastAPI.
+
+## Experience
+- Technology Coordinator, financial risk and fintech firm (Nov 2026 to Dec 2026).
+- Software Developer, financial risk and fintech firm (Apr 2026 to Nov 2026): banking core, credit bureau integrations, regulatory reporting, deployment and monitoring on AWS and Windows Server.
+- Full Stack and DevOps Engineer, Universidad del Cauca (Nov 2025 to Dec 2025).
+- Full Stack Engineer, Universidad del Cauca (Aug 2025 to Apr 2026).
+- B.S. in Systems Engineering, Universidad del Cauca.
+
+## Live sites he built and runs
+- https://descargas.ourmenta.com
+- https://app.ourmenta.com
+- https://dashboard.ourmenta.com
+- https://minis-dont-discard.ourmenta.com
+- https://byaquilab.com
+
+## Profiles
+- https://www.linkedin.com/in/gabriel-parra-dugarte/
+- https://github.com/ParraJesus
